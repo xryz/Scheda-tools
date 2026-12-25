@@ -51,7 +51,10 @@ def actual_software(core: Path) -> dict:
     version = None
     try:
         commit = subprocess.check_output(
-            ["git", "-C", str(core), "rev-parse", "HEAD"], text=True, timeout=10
+            ["git", "-C", str(core), "rev-parse", "HEAD"],
+            text=True,
+            timeout=10,
+            stderr=subprocess.DEVNULL,
         ).strip()
     except Exception:
         pass
