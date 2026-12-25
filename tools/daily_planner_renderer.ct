@@ -1,0 +1,37 @@
+using core.
+using io.
+using stdlib.
+using reverse.
+
+# Daily planner renderer — shows today's dated commitments from the standing
+# appointments ledger, plus a pointer to today's day-list note when present.
+
+Set zone to module function using "zoneinfo" and "ZoneInfo" and ["America/Detroit"].
+Set moment to datetime now in zone using zone.
+Set today to method strftime on moment with "%Y-%m-%d".
+Set planner_dir to environment variable or using "CLEARTEXT_PLANNER_DIR" and "/opt/pkb/40-projects/daily-planner".
+Set appointments_path to planner_dir plus "/appointments.md".
+Set lines to [].
+If path exists using appointments_path:
+  Set ledger_text to read file as text using appointments_path.
+  Set ledger_lines to split text using ledger_text and "\n".
+  Repeat for each ledger_line in ledger_lines:
+    If text contains using ledger_line and today:
+      Set lines to list with using lines and ledger_line.
+Otherwise:
+  Set lines to list with using lines and "Appointments ledger not found: " plus appointments_path.
+
+Set day_list_path to planner_dir plus "/" plus today plus "-day-list.md".
+Set report_lines to ["# Daily planner — " plus today].
+Repeat for each matching_line in lines:
+  Set report_lines to list with using report_lines and matching_line.
+If length of using lines is equal to 0:
+  Set report_lines to list with using report_lines and "No dated commitments for today.".
+If path exists using day_list_path:
+  Set report_lines to list with using report_lines and "".
+  Set day_list_line to "Day list: " plus day_list_path.
+  Set report_lines to list with using report_lines and day_list_line.
+  Set day_list_text to read file as text using day_list_path.
+  Set report_lines to list with using report_lines and day_list_text.
+Set report to join text using report_lines and "\n".
+Show report.

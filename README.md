@@ -9,10 +9,10 @@ pre-public-release proof that the language is used daily.
 |---|---|---|
 | PKB date auditor | `tools/pkb_date_audit.ct` | implemented, tested, measured |
 | ClearText harness dashboard | `tools/harness_dashboard.ct` | implemented, tested, measured |
-| Homelab health board | `tools/homelab_health_board.ct` | planned |
-| Daily planner renderer | `tools/daily_planner_renderer.ct` | planned |
+| Homelab health board | `tools/homelab_health_board.ct` | implemented, tested, measured |
+| Daily planner renderer | `tools/daily_planner_renderer.ct` | implemented, tested, measured |
 
-The PKB auditor is a direct port of `~/.hermes/bin/pkb_date_audit.py`; it reads
+All four candidates are now implemented and fixture-tested. The PKB auditor is a direct port of `~/.hermes/bin/pkb_date_audit.py`; it reads
 `CLEARTEXT_PKB_ROOT` (default `/opt/pkb`) and exits 1 when a note filename carries
 a future `YYYY-MM-DD` date, so it can run from cron or a pre-commit check.
 

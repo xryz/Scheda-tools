@@ -116,3 +116,37 @@ overrides). Stdlib-only; suitable for a scheduled job after each coverage run.
 | Exit code | 0 |
 
 Measured result: `bench/results/harness_dashboard-20261225T050612Z.json`. Fixture test: `tests/test_harness_dashboard.py`.
+
+
+## Third tool — daily planner renderer
+
+`tools/daily_planner_renderer.ct` prints today’s dated commitments from `CLEARTEXT_PLANNER_DIR` (default `/opt/pkb/40-projects/daily-planner`) and includes today’s day-list note when it exists; Detroit date via zoneinfo; stdlib-only.
+
+| Metric | Value |
+|---|---:|
+| Source size | 1812 bytes / 37 lines |
+| Compile time | 253.41 ms |
+| Recompile time | 252.23 ms |
+| Start-to-usable | 97.47 ms |
+| Run time | 118.2 ms |
+| Peak RSS | 27.26 MB |
+| Exit code | 0 |
+
+Measured result: `bench/results/daily_planner_renderer-20261225T050818Z.json`. Fixture tests: `tests/test_daily_planner_renderer.py`.
+
+
+## Fourth tool — homelab health board
+
+`tools/homelab_health_board.ct` reports root disk free/used, load average, available memory and uptime from `/proc` (overridable with `CLEARTEXT_HEALTH_PROC_DIR`), and exits 1 when free space is below `CLEARTEXT_HEALTH_MIN_FREE_GB` (default 5); stdlib-only.
+
+| Metric | Value |
+|---|---:|
+| Source size | 2756 bytes / 58 lines |
+| Compile time | 256.87 ms |
+| Recompile time | 256.69 ms |
+| Start-to-usable | 97.01 ms |
+| Run time | 118.24 ms |
+| Peak RSS | 27.0 MB |
+| Exit code | 0 |
+
+Measured result: `bench/results/homelab_health_board-20261225T050902Z.json`. Fixture tests: `tests/test_homelab_health_board.py`.

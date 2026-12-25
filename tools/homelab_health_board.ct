@@ -1,0 +1,58 @@
+using core.
+using io.
+using stdlib.
+using reverse.
+
+# Homelab health board — lightweight host summary for a cron/scheduled status page:
+# root disk free/used, load average, available memory and uptime. Exits 1 when root
+# free space falls under CLEARTEXT_HEALTH_MIN_FREE_GB (default 5).
+
+Set proc_dir to environment variable or using "CLEARTEXT_HEALTH_PROC_DIR" and "/proc".
+Set min_free_text to environment variable or using "CLEARTEXT_HEALTH_MIN_FREE_GB" and "5".
+Set min_free_gb to integer of text using min_free_text.
+
+Set usage to disk usage using "/".
+Set used_gb to floor divide using property used on usage and 1073741824.
+Set free_gb to floor divide using property free on usage and 1073741824.
+Set total_gb to floor divide using property total on usage and 1073741824.
+
+Set load_text to "unknown".
+Set load_path to proc_dir plus "/loadavg".
+If path exists using load_path:
+  Set load_line to read file as text using load_path.
+  Set load_parts to split text using load_line and " ".
+  Set load_text to item at using load_parts and 0.
+
+Set available_text to "unknown".
+Set mem_path to proc_dir plus "/meminfo".
+If path exists using mem_path:
+  Set mem_text to read file as text using mem_path.
+  Set mem_lines to split text using mem_text and "\n".
+  Repeat for each mem_line in mem_lines:
+    If text starts with using mem_line and "MemAvailable:":
+      Set mem_parts to split whitespace using mem_line.
+      Set available_text to item at using mem_parts and 1.
+
+Set uptime_text to "unknown".
+Set uptime_path to proc_dir plus "/uptime".
+If path exists using uptime_path:
+  Set uptime_line to read file as text using uptime_path.
+  Set uptime_parts to split text using uptime_line and " ".
+  Set uptime_text to item at using uptime_parts and 0.
+
+Set report_lines to ["# Homelab health board"].
+Set disk_line to "root disk: " plus text of using free_gb plus " GB free / " plus text of using total_gb plus " GB total (" plus text of using used_gb plus " GB used)".
+Set report_lines to list with using report_lines and disk_line.
+Set load_line_report to "load 1m: " plus load_text.
+Set report_lines to list with using report_lines and load_line_report.
+Set memory_line to "memory available: " plus available_text plus " kB".
+Set report_lines to list with using report_lines and memory_line.
+Set uptime_line_report to "uptime: " plus uptime_text plus " seconds".
+Set report_lines to list with using report_lines and uptime_line_report.
+Set report to join text using report_lines and "\n".
+Show report.
+If free_gb is less than min_free_gb:
+  Show "WARNING: root free space " plus text of using free_gb plus " GB is below threshold " plus min_free_text plus " GB".
+  Set exit_code to finish with status using 1.
+Otherwise:
+  Show "status: healthy".
