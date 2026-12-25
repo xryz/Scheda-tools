@@ -68,7 +68,8 @@ def actual_software(core: Path) -> dict:
     compiler_hash = None
     try:
         files = sorted(
-            path for path in (core / "src" / "cleartext").rglob("*") if path.is_file()
+            path for path in (core / "src" / "cleartext").rglob("*")
+            if path.is_file() and path.suffix in {".py", ".toml"}
         ) + [core / "pyproject.toml"]
         digest = hashlib.sha256()
         for path in files:
