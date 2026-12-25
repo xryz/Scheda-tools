@@ -1,0 +1,48 @@
+using core.
+using io.
+using stdlib.
+using reverse.
+
+# ClearText harness dashboard — renders the latest full-project compile snapshot
+# as a small static HTML page. Uses only stdlib; runs as a daily/scheduled job.
+
+Set snapshot_dir to environment variable or using "CLEARTEXT_SNAPSHOT_DIR" and "/root/.hermes/cache/scratch".
+Set snapshot_path to environment variable or using "CLEARTEXT_SNAPSHOT" and "".
+Set candidates to walk filesystem paths using snapshot_dir.
+Repeat for each file in candidates:
+  Set name to path name using file.
+  If text contains using name and "compile_snapshot_full_":
+    If text ends with using name and ".json":
+      Set snapshot_path to file.
+
+If snapshot_path is equal to "":
+  Show "Harness dashboard — no compile snapshot found in " plus snapshot_dir.
+  Set exit_code to finish with status using 1.
+Otherwise:
+  Set snapshot_text to read file as text using snapshot_path.
+  Set snapshot to json value from text using snapshot_text.
+  Set files_count to text of using snapshot["files"].
+  Set clean_count to text of using snapshot["clean"].
+  Set ok_count to text of using snapshot["compile_ok"].
+  Set fail_count to text of using snapshot["compile_failure_count"].
+  Set skipped_count to text of using snapshot["skipped_large_closure"].
+  Set findings_count to text of using snapshot["findings"].
+  Set parse_count to text of using snapshot["parse_errors"].
+  Set seconds_text to text of using snapshot["seconds"].
+  Set html to "<!doctype html><html><head><meta charset=\"utf-8\"><title>ClearText harness</title><style>body{font-family:system-ui;margin:2rem;max-width:56rem}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{border:1px solid #d9d9d9;padding:.5rem;text-align:left}th{background:#f4f4f4}</style></head><body><h1>ClearText harness snapshot</h1><p>Source: " plus snapshot_path plus "</p><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>".
+  Set html to html plus "<tr><td>files</td><td>" plus files_count plus "</td></tr>".
+  Set html to html plus "<tr><td>clean</td><td>" plus clean_count plus "</td></tr>".
+  Set html to html plus "<tr><td>compile_ok</td><td>" plus ok_count plus "</td></tr>".
+  Set html to html plus "<tr><td>compile_failure_count</td><td>" plus fail_count plus "</td></tr>".
+  Set html to html plus "<tr><td>skipped_large_closure</td><td>" plus skipped_count plus "</td></tr>".
+  Set html to html plus "<tr><td>findings</td><td>" plus findings_count plus "</td></tr>".
+  Set html to html plus "<tr><td>parse_errors</td><td>" plus parse_count plus "</td></tr>".
+  Set html to html plus "<tr><td>seconds</td><td>" plus seconds_text plus "</td></tr>".
+  Set html to html plus "</tbody></table></body></html>".
+  Set out_dir to environment variable or using "CLEARTEXT_DASHBOARD_DIR" and "/opt/cleartext-tools/dashboard".
+  Set made to make directory options using out_dir, {"parents": true, "exist_ok": true}.
+  Set latest_path to out_dir plus "/latest.html".
+  Set index_path to out_dir plus "/index.html".
+  Set written_latest to write text to file using latest_path and html.
+  Set written_index to write text to file using index_path and html.
+  Show "Harness dashboard written to " plus latest_path plus " (compile_ok " plus ok_count plus ", failures " plus fail_count plus ")".

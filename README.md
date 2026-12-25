@@ -8,7 +8,7 @@ pre-public-release proof that the language is used daily.
 | Tool | Source | Status |
 |---|---|---|
 | PKB date auditor | `tools/pkb_date_audit.ct` | implemented, tested, measured |
-| ClearText harness dashboard | `tools/harness_dashboard.ct` | planned |
+| ClearText harness dashboard | `tools/harness_dashboard.ct` | implemented, tested, measured |
 | Homelab health board | `tools/homelab_health_board.ct` | planned |
 | Daily planner renderer | `tools/daily_planner_renderer.ct` | planned |
 

@@ -96,3 +96,23 @@ hash, with compile/run timings and system fields varying by machine.
   homelab health board, daily planner renderer).
 - The Docker image is defined but was not built on the measurement host (no Docker
   daemon there); the host measurement used the pinned core checkout directly.
+
+
+## Second tool — ClearText harness dashboard
+
+`tools/harness_dashboard.ct` reads the newest `compile_snapshot_full_*.json`
+(`CLEARTEXT_SNAPSHOT` overrides; default scans `/root/.hermes/cache/scratch`) and
+writes `dashboard/latest.html` / `dashboard/index.html` (`CLEARTEXT_DASHBOARD_DIR`
+overrides). Stdlib-only; suitable for a scheduled job after each coverage run.
+
+| Metric | Value |
+|---|---:|
+| Source size | 3286 bytes / 48 lines |
+| Compile time | 258.18 ms |
+| Recompile time | 257.64 ms |
+| Start-to-usable | 203.68 ms |
+| Run time | 225.67 ms |
+| Peak RSS | 29.3 MB |
+| Exit code | 0 |
+
+Measured result: `bench/results/harness_dashboard-20261225T050612Z.json`. Fixture test: `tests/test_harness_dashboard.py`.
