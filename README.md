@@ -12,7 +12,7 @@ pre-public-release proof that the language is used daily.
 | Homelab health board | `tools/homelab_health_board.ct` | implemented, tested, measured |
 | Daily planner renderer | `tools/daily_planner_renderer.ct` | implemented, tested, measured |
 
-All four candidates are now implemented and fixture-tested. The PKB auditor is a direct port of `~/.hermes/bin/pkb_date_audit.py`; it reads
+All four candidates are implemented, fixture-tested, and emitted as thin Python mains importing the shared `cleartext.runtime` prelude (see core `src/cleartext/runtime.py`). The PKB auditor is a direct port of `~/.hermes/bin/pkb_date_audit.py`; it reads
 `CLEARTEXT_PKB_ROOT` (default `/opt/pkb`) and exits 1 when a note filename carries
 a future `YYYY-MM-DD` date, so it can run from cron or a pre-commit check.
 
