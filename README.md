@@ -16,6 +16,14 @@ All four candidates are now implemented and fixture-tested. The PKB auditor is a
 `CLEARTEXT_PKB_ROOT` (default `/opt/pkb`) and exits 1 when a note filename carries
 a future `YYYY-MM-DD` date, so it can run from cron or a pre-commit check.
 
+## Scheduled run
+
+Live cabinet schedule: Hermes cron job `45c14ae17d71` ("ClearText internal tools daily run")
+runs `/root/.hermes/scripts/cleartext_tools_daily.py` every day at 8am, executing all four
+generated tools and appending one `cleartext-tool-usage-v1` record per tool to
+`bench/results/usage.jsonl` (delivery local; no LLM). The first manual run on 2026-12-25 is in
+that log: all four tools exited 0.
+
 ## Reproducible measurement
 
 The software stack is pinned in `bench/environment.json` (Python 3.12.11,
