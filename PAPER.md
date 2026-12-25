@@ -18,8 +18,8 @@ pkb 30 lines, dashboard 43, planner 32, health board 48 (previously ~820 lines e
 ## Pinned software stack
 
 - Python: 3.12 (exact patch per result; flake 3.12.12 / uv venv 3.12.11)
-- cleartext-core: 0.7.0b1 at `6284c32`
-- core compiler source SHA-256: `2aeaf3990cad032ad701af5551aac3a4186f2f5ce6017b71f7cfe76b0b3f5a72`
+- cleartext-core: 0.7.0b1 at `7d888aa`
+- core compiler source SHA-256: `f5a2a21622efb416690b517029f7bea70e3c307a700942eee330e5f260cfcea1`
 - core `uv.lock` SHA-256: `938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8`
 - environment contract: `bench/environment.json` (measure.py refuses drift)
 
