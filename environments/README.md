@@ -2,8 +2,8 @@
 
 `bench/environment.json` is the canonical software lock:
 
-- Python **3.12.11**
-- cleartext-core **0.7.0b1** at commit `69c1d3fd864110b0174e90624535ccf09e56b1e6`
+- Python **3.12.x** (uv venv + Dockerfile: 3.12.11; flake nixpkgs 25.05: 3.12.12; exact patch recorded per result)
+- cleartext-core **0.7.0b1**; compiler source hash `96a0048ca73f996d8f3a2f6ef34f0251abb3492ebce5b8cd8bf66561e237c9bf`
 - cleartext-core `uv.lock` SHA-256 `938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8`
 - no third-party runtime dependencies for the ClearText core or the generated
   Python of the current tool
@@ -20,3 +20,18 @@ docker run --rm -w /work cleartext-bench
 System configuration (CPU model, memory, kernel, host) is captured in each
 result under `system`; peers are expected to have different hardware but the
 same software stack. Hostnames are stored only as a short hash.
+
+
+## Nix flake (canonical Nix-side environment)
+
+`flake.nix` pins nixpkgs `ac62194c3917d5f474c1a844b6fd6da2db95077d` (nixos-25.05) and takes
+`cleartext-core` as a path input. Tested on the NixOS host:
+
+```sh
+nix --extra-experimental-features 'nix-command flakes' develop
+python bench/measure.py --tool tools/pkb_date_audit.ct --mode cli
+```
+
+The lock currently records the internal path `/opt/cleartext-core`; a peer elsewhere passes
+`--override-input cleartext-core path:/path/to/cleartext-core` (the compiler source hash in
+`bench/environment.json` is the actual software contract).

@@ -28,7 +28,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CORE = Path("/opt/cleartext-core")
+DEFAULT_CORE = Path(os.environ.get("CLEARTEXT_CORE_DIR", "/opt/cleartext-core"))
 CLOCK_TICKS = os.sysconf("SC_CLK_TCK")
 
 
@@ -46,6 +46,7 @@ def load_environment(path: Path) -> dict:
 
 def actual_software(core: Path) -> dict:
     python_version = platform.python_version()
+    python_series = ".".join(platform.python_version_tuple()[:2])
     commit = None
     version = None
     try:
@@ -64,10 +65,26 @@ def actual_software(core: Path) -> dict:
     except Exception:
         pass
     lock = core / "uv.lock"
+    compiler_hash = None
+    try:
+        files = sorted(
+            path for path in (core / "src" / "cleartext").rglob("*") if path.is_file()
+        ) + [core / "pyproject.toml"]
+        digest = hashlib.sha256()
+        for path in files:
+            digest.update(str(path.relative_to(core)).encode("utf-8"))
+            digest.update(b"\0")
+            digest.update(path.read_bytes())
+            digest.update(b"\0")
+        compiler_hash = digest.hexdigest()
+    except Exception:
+        pass
     return {
-        "python": python_version,
+        "python": python_series,
+        "python_exact": python_version,
         "cleartext_core_version": version,
         "cleartext_core_commit": commit,
+        "cleartext_core_compiler_sha256": compiler_hash,
         "cleartext_core_uv_lock_sha256": sha256_file(lock) if lock.exists() else None,
     }
 
@@ -305,7 +322,7 @@ def main() -> int:
     actual = actual_software(core)
     expected_software = expected.get("software", {})
     mismatches = []
-    for key in ("python", "cleartext_core_version", "cleartext_core_commit"):
+    for key in ("python", "cleartext_core_version", "cleartext_core_compiler_sha256"):
         if expected_software.get(key) != actual.get(key):
             mismatches.append(
                 {"field": key, "expected": expected_software.get(key), "actual": actual.get(key)}

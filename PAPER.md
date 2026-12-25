@@ -25,9 +25,10 @@ language.
 
 | Field | Value |
 |---|---|
-| Python | 3.12.11 |
+| Python | 3.12.x (measured 3.12.11; flake nixpkgs supplies 3.12.12) |
 | cleartext-core | 0.7.0b1 |
-| cleartext-core commit | `69c1d3fd864110b0174e90624535ccf09e56b1e6` |
+| cleartext-core commit | `5ec8183` (compiler source hash below) |
+| core compiler source SHA-256 | `96a0048ca73f996d8f3a2f6ef34f0251abb3492ebce5b8cd8bf66561e237c9bf` |
 | core uv.lock SHA-256 | `938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8` |
 | runtime dependencies | none (Cleartext core stdlib-only; generated Python uses stdlib for this tool) |
 

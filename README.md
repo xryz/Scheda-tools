@@ -26,7 +26,7 @@ that log: all four tools exited 0.
 
 ## Reproducible measurement
 
-The software stack is pinned in `bench/environment.json` (Python 3.12.11,
+The software stack is pinned in `bench/environment.json` and `flake.nix` (Python 3.12.11,
 cleartext-core commit, uv.lock hash) and in `environments/Dockerfile`. System
 hardware/OS are recorded per result but are not part of the software lock.
 

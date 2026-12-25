@@ -1,0 +1,41 @@
+{
+  "nodes": {
+    "cleartext-core": {
+      "flake": false,
+      "locked": {
+        "lastModified": 0,
+        "narHash": "sha256-/bxLegAtRd48YGPT+EWWLdj8vCI9qg3HEIihQB1wOwc=",
+        "path": "/opt/cleartext-core",
+        "type": "path"
+      },
+      "original": {
+        "path": "/opt/cleartext-core",
+        "type": "path"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1767313136,
+        "narHash": "sha256-16KkgfdYqjaeRGBaYsNrhPRRENs0qzkQVUooNHtoy2w=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "ac62194c3917d5f474c1a844b6fd6da2db95077d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-25.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "cleartext-core": "cleartext-core",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
