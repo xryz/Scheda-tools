@@ -1,0 +1,36 @@
+using core.
+using io.
+using stdlib.
+using reverse.
+
+# PKB date auditor — flags note filenames whose YYYY-MM-DD date is in the future.
+# Ported from ~/.hermes/bin/pkb_date_audit.py as the first internal ClearText tool.
+
+Set pkb_root to environment variable or using "CLEARTEXT_PKB_ROOT" and "/opt/pkb".
+Set roots to ["00-meta", "10-inbox", "20-daily", "30-projects", "40-projects", "50-ideas"].
+Set zone to module function using "zoneinfo" and "ZoneInfo" and ["America/Detroit"].
+Set moment to datetime now in zone using zone.
+Set today to method strftime on moment with "%Y-%m-%d".
+Set problems to [].
+
+Repeat for each root in roots:
+  Set base to pkb_root plus "/" plus root.
+  Set files to walk filesystem paths using base.
+  Repeat for each file in files:
+    Set name to path name using file.
+    If text ends with using name and ".md":
+      Set note_date to find regular expression using name and "[0-9]{4}-[0-9]{2}-[0-9]{2}".
+      If note_date is greater than today:
+        Set problem to file plus ": dated " plus note_date plus ", which is in the FUTURE (today " plus today plus ")".
+        Set problems to list with using problems and problem.
+
+If length of using problems is greater than 0:
+  Set problem_count to length of using problems.
+  Set count_text to text of using problem_count.
+  Set header to "PKB date audit — " plus today plus " — " plus count_text plus " future-dated note(s):".
+  Show header.
+  Repeat for each problem in problems:
+    Show "  * " plus problem.
+  Set exit_code to finish with status using 1.
+Otherwise:
+  Show "PKB date audit — " plus today plus " — clean".
