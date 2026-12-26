@@ -4,10 +4,10 @@
   "software": {
     "python": "3.12",
     "cleartext_core_version": "0.7.0b1",
-    "cleartext_core_commit": "7d888aa",
+    "cleartext_core_commit": "9ff9264",
     "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
     "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)",
-    "cleartext_core_compiler_sha256": "0fefba7543beb4f22af859484961b569f1a39cd2e759c1cca32f4da66d6b9a06",
+    "cleartext_core_compiler_sha256": "f8ed12eec944cd3eb336b3b9537d992096734e4d27ba7b0a595666ef45ac64b1",
     "python_exact_last_measured": "3.12.11",
     "python_note": "3.12.x series; exact patch is recorded per result. Flake (nixpkgs 25.05) currently supplies 3.12.12; uv venv and Dockerfile use 3.12.11."
   },

@@ -18,8 +18,8 @@ program; the prelude of stdlib imports and helper definitions lives once in
 ## Pinned software stack
 
 - Python: 3.12 (exact patch per result; flake 3.12.12 / uv venv 3.12.11)
-- cleartext-core: 0.7.0b1 at `7d888aa`
-- core compiler source SHA-256: `0fefba7543beb4f22af859484961b569f1a39cd2e759c1cca32f4da66d6b9a06`
+- cleartext-core: 0.7.0b1 at `9ff9264`
+- core compiler source SHA-256: `f8ed12eec944cd3eb336b3b9537d992096734e4d27ba7b0a595666ef45ac64b1`
 - core `uv.lock` SHA-256: `938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8`
 - environment contract: `bench/environment.json` (measure.py refuses drift)
 
