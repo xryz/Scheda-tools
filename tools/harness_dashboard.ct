@@ -8,12 +8,13 @@ using reverse.
 
 Set snapshot_dir to environment variable or using "CLEARTEXT_SNAPSHOT_DIR" and "/root/work/cleartext-snapshots".
 Set snapshot_path to environment variable or using "CLEARTEXT_SNAPSHOT" and "".
-Set candidates to walk filesystem paths using snapshot_dir.
-Repeat for each file in candidates:
-  Set name to path name using file.
-  If text contains using name and "compile_snapshot_full_":
-    If text ends with using name and ".json":
-      Set snapshot_path to file.
+If snapshot_path is equal to "":
+  Set candidates to walk filesystem paths using snapshot_dir.
+  Repeat for each file in candidates:
+    Set name to path name using file.
+    If text contains using name and "compile_snapshot_full_":
+      If text ends with using name and ".json":
+        Set snapshot_path to file.
 
 If snapshot_path is equal to "":
   Show "Harness dashboard — no compile snapshot found in " plus snapshot_dir.

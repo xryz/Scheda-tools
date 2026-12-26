@@ -4,26 +4,27 @@ from cleartext.runtime import *
 
 snapshot_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 9:21', lambda: os.environ.get('CLEARTEXT_SNAPSHOT_DIR', '/root/work/cleartext-snapshots'))
 snapshot_path = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 10:22', lambda: os.environ.get('CLEARTEXT_SNAPSHOT', ''))
-candidates = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.walk_filesystem_paths at line 11:19', lambda: sorted(str(path) for path in pathlib.Path(snapshot_dir).rglob("*") if path.is_file()))
-for file in candidates:
-    name = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_name at line 13:15', lambda: pathlib.Path(file).name)
-    if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_contains at line 14:6', lambda: ('compile_snapshot_full_') in (name)):
-        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_ends_with at line 15:8', lambda: (name).endswith('.json')):
-            snapshot_path = file
+if (snapshot_path == ''):
+    candidates = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.walk_filesystem_paths at line 12:21', lambda: sorted(str(path) for path in pathlib.Path(snapshot_dir).rglob("*") if path.is_file()))
+    for file in candidates:
+        name = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_name at line 14:17', lambda: pathlib.Path(file).name)
+        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_contains at line 15:8', lambda: ('compile_snapshot_full_') in (name)):
+            if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_ends_with at line 16:10', lambda: (name).endswith('.json')):
+                snapshot_path = file
 if (snapshot_path == ''):
     print(('Harness dashboard — no compile snapshot found in ' + snapshot_dir))
-    exit_code = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.finish_with_status at line 20:20', lambda: (_ for _ in ()).throw(SystemExit(1)))
+    exit_code = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.finish_with_status at line 21:20', lambda: (_ for _ in ()).throw(SystemExit(1)))
 else:
-    snapshot_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 22:24', lambda: pathlib.Path(snapshot_path).read_text(encoding="utf-8"))
-    snapshot = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.json_value_from_text at line 23:19', lambda: json.loads(snapshot_text))
-    files_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 24:22', lambda: str(snapshot['files']))
-    clean_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 25:22', lambda: str(snapshot['clean']))
-    ok_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 26:19', lambda: str(snapshot['compile_ok']))
-    fail_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 27:21', lambda: str(snapshot['compile_failure_count']))
-    skipped_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 28:24', lambda: str(snapshot['skipped_large_closure']))
-    findings_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 29:25', lambda: str(snapshot['findings']))
-    parse_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 30:22', lambda: str(snapshot['parse_errors']))
-    seconds_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 31:23', lambda: str(snapshot['seconds']))
+    snapshot_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 23:24', lambda: pathlib.Path(snapshot_path).read_text(encoding="utf-8"))
+    snapshot = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.json_value_from_text at line 24:19', lambda: json.loads(snapshot_text))
+    files_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 25:22', lambda: str(snapshot['files']))
+    clean_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 26:22', lambda: str(snapshot['clean']))
+    ok_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 27:19', lambda: str(snapshot['compile_ok']))
+    fail_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 28:21', lambda: str(snapshot['compile_failure_count']))
+    skipped_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 29:24', lambda: str(snapshot['skipped_large_closure']))
+    findings_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 30:25', lambda: str(snapshot['findings']))
+    parse_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 31:22', lambda: str(snapshot['parse_errors']))
+    seconds_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 32:23', lambda: str(snapshot['seconds']))
     html = (('<!doctype html><html><head><meta charset="utf-8"><title>ClearText harness</title><style>body{font-family:system-ui;margin:2rem;max-width:56rem}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{border:1px solid #d9d9d9;padding:.5rem;text-align:left}th{background:#f4f4f4}</style></head><body><h1>ClearText harness snapshot</h1><p>Source: ' + snapshot_path) + '</p><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>')
     html = (((html + '<tr><td>files</td><td>') + files_count) + '</td></tr>')
     html = (((html + '<tr><td>clean</td><td>') + clean_count) + '</td></tr>')
@@ -34,10 +35,10 @@ else:
     html = (((html + '<tr><td>parse_errors</td><td>') + parse_count) + '</td></tr>')
     html = (((html + '<tr><td>seconds</td><td>') + seconds_text) + '</td></tr>')
     html = (html + '</tbody></table></body></html>')
-    out_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 42:18', lambda: os.environ.get('CLEARTEXT_DASHBOARD_DIR', '/opt/cleartext-tools/dashboard'))
-    made = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.make_directory_options at line 43:15', lambda: (pathlib.Path(out_dir).mkdir(**dict({'parents': True, 'exist_ok': True})) or True))
+    out_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 43:18', lambda: os.environ.get('CLEARTEXT_DASHBOARD_DIR', '/opt/cleartext-tools/dashboard'))
+    made = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.make_directory_options at line 44:15', lambda: (pathlib.Path(out_dir).mkdir(**dict({'parents': True, 'exist_ok': True})) or True))
     latest_path = (out_dir + '/latest.html')
     index_path = (out_dir + '/index.html')
-    written_latest = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.write_text_to_file at line 46:25', lambda: pathlib.Path(latest_path).write_text(html, encoding="utf-8"))
-    written_index = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.write_text_to_file at line 47:24', lambda: pathlib.Path(index_path).write_text(html, encoding="utf-8"))
+    written_latest = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.write_text_to_file at line 47:25', lambda: pathlib.Path(latest_path).write_text(html, encoding="utf-8"))
+    written_index = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.write_text_to_file at line 48:24', lambda: pathlib.Path(index_path).write_text(html, encoding="utf-8"))
     print((((((('Harness dashboard written to ' + latest_path) + ' (compile_ok ') + ok_count) + ', failures ') + fail_count) + ')'))
