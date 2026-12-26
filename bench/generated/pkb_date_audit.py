@@ -22,7 +22,16 @@ def report_text(lines):
         if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
             raise
         raise RuntimeError(f"ClearText runtime error in report_text at line 12: {__ct_exc}") from __ct_exc
-pkb_root = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 10:17', lambda: os.environ.get('CLEARTEXT_PKB_ROOT', '/opt/pkb'))
+def environment_fallback(name, fallback):
+    try:
+        return _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 19:10', lambda: os.environ.get(name, fallback))
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in environment_fallback at line 16: {__ct_exc}") from __ct_exc
+pkb_root = environment_fallback('CLEARTEXT_PKB_ROOT', '/opt/pkb')
 roots = ['00-meta', '10-inbox', '20-daily', '30-projects', '40-projects', '50-ideas']
 today = detroit_today()
 problems = []

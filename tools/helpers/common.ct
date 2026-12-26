@@ -13,5 +13,11 @@ To report text:
   expect lines as unknown.
   return join text using lines and "\n".
 
+To environment fallback:
+  expect name as string.
+  expect fallback as string.
+  return environment variable or using name and fallback.
+
 Export detroit today.
 Export report text.
+Export environment fallback.

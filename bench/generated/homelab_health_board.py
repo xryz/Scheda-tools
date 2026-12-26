@@ -22,8 +22,17 @@ def report_text(lines):
         if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
             raise
         raise RuntimeError(f"ClearText runtime error in report_text at line 12: {__ct_exc}") from __ct_exc
-proc_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 11:17', lambda: os.environ.get('CLEARTEXT_HEALTH_PROC_DIR', '/proc'))
-min_free_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 12:22', lambda: os.environ.get('CLEARTEXT_HEALTH_MIN_FREE_GB', '5'))
+def environment_fallback(name, fallback):
+    try:
+        return _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 19:10', lambda: os.environ.get(name, fallback))
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in environment_fallback at line 16: {__ct_exc}") from __ct_exc
+proc_dir = environment_fallback('CLEARTEXT_HEALTH_PROC_DIR', '/proc')
+min_free_text = environment_fallback('CLEARTEXT_HEALTH_MIN_FREE_GB', '5')
 min_free_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.integer_of_text at line 13:20', lambda: int(min_free_text))
 usage = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.disk_usage at line 15:14', lambda: shutil.disk_usage('/'))
 used_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.floor_divide at line 16:16', lambda: (usage.used) // (1073741824))

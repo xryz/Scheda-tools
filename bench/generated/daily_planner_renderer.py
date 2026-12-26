@@ -22,8 +22,17 @@ def report_text(lines):
         if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
             raise
         raise RuntimeError(f"ClearText runtime error in report_text at line 12: {__ct_exc}") from __ct_exc
+def environment_fallback(name, fallback):
+    try:
+        return _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 19:10', lambda: os.environ.get(name, fallback))
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in environment_fallback at line 16: {__ct_exc}") from __ct_exc
 today = detroit_today()
-planner_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 11:20', lambda: os.environ.get('CLEARTEXT_PLANNER_DIR', '/opt/pkb/40-projects/daily-planner'))
+planner_dir = environment_fallback('CLEARTEXT_PLANNER_DIR', '/opt/pkb/40-projects/daily-planner')
 appointments_path = (planner_dir + '/appointments.md')
 lines = []
 if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 14:4', lambda: os.path.exists(appointments_path)):
