@@ -13,11 +13,12 @@ reproducible harness; the software stack is locked in `bench/environment.json`.
 Generated Python emits a thin main (`from cleartext.runtime import *`) plus the converted CT
 program; the prelude of stdlib imports and helper definitions lives once in
 `cleartext-core/src/cleartext/runtime.py` (installed with the core). Shared CT helpers
-(`tools/helpers/common.ct`: Detroit date, report text join) are flattened into the mains that use them.
+(`tools/helpers/common.ct`: Detroit date, report text join, environment fallback) are flattened into
+the mains that use them.
 
 ## Pinned software stack
 
-- Python: 3.12 (exact patch per result; flake 3.12.12 / uv venv 3.12.11)
+- Python: 3.12
 - cleartext-core: 0.7.0b1 at `9ff9264`
 - core compiler source SHA-256: `2a23871566d045e2c5c7312e35a482a8340c34a444984aea32e2fb4f6a7e4366`
 - core `uv.lock` SHA-256: `938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8`
@@ -30,16 +31,16 @@ Flags future-dated note filenames; root via CLEARTEXT_PKB_ROOT.
 
 | Metric | Value |
 |---|---:|
-| Source size | 1475 bytes / 35 lines |
-| Generated Python | 3472 bytes / 48 lines |
-| Compile time | 249.75 ms |
-| Recompile time | 249.87 ms |
-| Start-to-usable | 511.09 ms |
-| Run time | 539.88 ms |
-| Peak RSS | 31.06 MB |
+| Source size | 1472 bytes / 35 lines |
+| Generated Python | 3934 bytes / 57 lines |
+| Compile time | 253.31 ms |
+| Recompile time | 254.15 ms |
+| Start-to-usable | 495.55 ms |
+| Run time | 524.13 ms |
+| Peak RSS | 31.19 MB |
 | Exit code | 0 |
 
-Result: `bench/results/pkb_date_audit-20261226T044044Z.json` · source SHA-256 `a97afcd6103cd04b1a9cd9bced21b5fecf281dfd4b5b3214fc6d84045b5d0eba` · generated SHA-256 `84aebd77e15d10fe1b0e349ec03a35a025626c5d4295f0ce14cb095793c27175`.
+Result: `bench/results/pkb_date_audit-20261226T211418Z.json` · source SHA-256 `b24e60adab590bed5b2d3b3a5723a39ec225085102487d4c2cf8d28b4bf8ce31` · generated SHA-256 `1892d88f9985439ed3f5b7b7f3f35acaefe85a7c44f589085c8cec06f2368930`.
 
 
 ## ClearText harness dashboard
@@ -48,16 +49,16 @@ Renders newest compile snapshot JSON to dashboard/latest.html/index.html.
 
 | Metric | Value |
 |---|---:|
-| Source size | 3286 bytes / 48 lines |
-| Generated Python | 4988 bytes / 43 lines |
-| Compile time | 255.81 ms |
-| Recompile time | 257.37 ms |
-| Start-to-usable | 460.18 ms |
-| Run time | 489.49 ms |
-| Peak RSS | 32.19 MB |
-| Exit code | 1 |
+| Source size | 3345 bytes / 50 lines |
+| Generated Python | 6559 bytes / 73 lines |
+| Compile time | 261.99 ms |
+| Recompile time | 262.97 ms |
+| Start-to-usable | 266.02 ms |
+| Run time | 296.06 ms |
+| Peak RSS | 28.83 MB |
+| Exit code | 0 |
 
-Result: `bench/results/harness_dashboard-20261226T044045Z.json` · source SHA-256 `6011b6abe2a267403ec5b46d5e3be3e6075b0dc19d0560ac362df178c4b76856` · generated SHA-256 `cdb22d3ea32de264de10cdb3ad4bc119f10f152493f99b986078e59a0db0b6cb`.
+Result: `bench/results/harness_dashboard-20261226T211419Z.json` · source SHA-256 `c4ce3ea6a8f608580ff49b0bcd2c57bd531b1d9551ab5c73effc4b0e696c82bd` · generated SHA-256 `ec00f47146b5d9211fda93000ad9802d2861e040c02008f91218a3c867614a02`.
 
 
 ## Daily planner renderer
@@ -66,16 +67,16 @@ Prints today’s dated commitments and day-list note.
 
 | Metric | Value |
 |---|---:|
-| Source size | 1665 bytes / 36 lines |
-| Generated Python | 3981 bytes / 50 lines |
-| Compile time | 250.33 ms |
-| Recompile time | 250.85 ms |
-| Start-to-usable | 257.57 ms |
-| Run time | 285.62 ms |
-| Peak RSS | 28.99 MB |
+| Source size | 1662 bytes / 36 lines |
+| Generated Python | 4443 bytes / 59 lines |
+| Compile time | 259.74 ms |
+| Recompile time | 261.92 ms |
+| Start-to-usable | 262.95 ms |
+| Run time | 292.66 ms |
+| Peak RSS | 29.23 MB |
 | Exit code | 0 |
 
-Result: `bench/results/daily_planner_renderer-20261226T044046Z.json` · source SHA-256 `7ecfff2799de5b266708f4f4bdd0d5cbef760867dc3e72c651d07b676aa9d967` · generated SHA-256 `60d019eb993f989d06ace38232600858bf053fefb59801fdff443ced04f4aa7b`.
+Result: `bench/results/daily_planner_renderer-20261226T211420Z.json` · source SHA-256 `046be304904b02049b2ae09320cf8c93ed6ad8b9b13d8aab10583939d26369e5` · generated SHA-256 `ba13e0d568cf14a2d0597c7814dd3cd6705ac0dba6637599469eba6c52cb6c8c`.
 
 
 ## Homelab health board
@@ -84,17 +85,23 @@ Disk free/used, load, memory, uptime; exits 1 below threshold.
 
 | Metric | Value |
 |---|---:|
-| Source size | 2769 bytes / 59 lines |
-| Generated Python | 6193 bytes / 68 lines |
-| Compile time | 260.46 ms |
-| Recompile time | 256.23 ms |
-| Start-to-usable | 254.4 ms |
-| Run time | 281.48 ms |
-| Peak RSS | 28.67 MB |
+| Source size | 2763 bytes / 59 lines |
+| Generated Python | 6556 bytes / 77 lines |
+| Compile time | 262.16 ms |
+| Recompile time | 268.78 ms |
+| Start-to-usable | 257.29 ms |
+| Run time | 286.49 ms |
+| Peak RSS | 28.94 MB |
 | Exit code | 0 |
 
-Result: `bench/results/homelab_health_board-20261226T044047Z.json` · source SHA-256 `14a0e6749fa08859355e10830109e48570cf4df75684faa7b3a73c50b09a7956` · generated SHA-256 `00ee4c5a5de8deb804d289d8acc9a00bc68d17182d0c60408381c1bbd02a130b`.
+Result: `bench/results/homelab_health_board-20261226T211421Z.json` · source SHA-256 `c9c2bd3b049a7161961089ae4868aacdd5c0328f3c2c8c9d9416c08b1ac64f19` · generated SHA-256 `00c22f417a328ddcd0924b509e09696f20fb44dc522c3794b0307bcf9d8e9db0`.
 
+
+## Cross-host verification
+
+- **NixOS homelab (x86_64-linux):** `nix develop` flake shell builds ClearText from source; Python 3.12.12; `nix build .#default` produces `cleartext-0.7.0b1` and its CLI runs.
+- **macOS arm64 / Colima Linux 29.5.2:** local-context Docker build (`environments/build-local.sh`) ran the PKB auditor in-container with exit 0 and matched the compiler source hash; `nixos/nix` arm64 container ran the flake shell successfully.
+- **Desktop / WSL2:** probed; Docker Desktop Linux engine not running and WSL has no Docker/Nix integration yet, so not yet verified there.
 
 ## Reproduce
 
@@ -105,10 +112,3 @@ Result: `bench/results/homelab_health_board-20261226T044047Z.json` · source SHA
 
 Environments: `flake.nix` + `flake.lock`, `environments/Dockerfile`, `environments/Dockerfile.local`
 + `build-local.sh`, and `bench/environment.json`.
-
-
-## Cross-host verification
-
-- **NixOS homelab (x86_64-linux):** `nix develop` flake shell builds ClearText from source; Python 3.12.12; all four tools measured. `nix build .#default` produces `cleartext-0.7.0b1` and its CLI runs.
-- **macOS arm64 / Colima Linux 29.5.2:** local-context Docker build (`environments/build-local.sh`) ran the PKB auditor in-container with exit 0 and matched the compiler source hash; `nixos/nix` arm64 container ran the flake shell successfully.
-- **Desktop / WSL2:** probed; Docker Desktop Linux engine not running and WSL has no Docker/Nix integration yet, so not yet verified there.
