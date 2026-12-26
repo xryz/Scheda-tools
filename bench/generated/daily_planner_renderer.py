@@ -2,31 +2,49 @@
 
 from cleartext.runtime import *
 
-zone = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.module_function at line 9:13', lambda: _ct_module_call('zoneinfo', 'ZoneInfo', ['America/Detroit']))
-moment = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.datetime_now_in_zone at line 10:15', lambda: datetime.datetime.now(zone))
-today = moment.strftime('%Y-%m-%d')
-planner_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 12:20', lambda: os.environ.get('CLEARTEXT_PLANNER_DIR', '/opt/pkb/40-projects/daily-planner'))
+def detroit_today():
+    try:
+        zone = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.module_function at line 8:15', lambda: _ct_module_call('zoneinfo', 'ZoneInfo', ['America/Detroit']))
+        moment = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.datetime_now_in_zone at line 9:17', lambda: datetime.datetime.now(zone))
+        return moment.strftime('%Y-%m-%d')
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in detroit_today at line 7: {__ct_exc}") from __ct_exc
+def report_text(lines):
+    try:
+        return _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.join_text at line 14:10', lambda: ('\n').join(lines))
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in report_text at line 12: {__ct_exc}") from __ct_exc
+today = detroit_today()
+planner_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 11:20', lambda: os.environ.get('CLEARTEXT_PLANNER_DIR', '/opt/pkb/40-projects/daily-planner'))
 appointments_path = (planner_dir + '/appointments.md')
 lines = []
-if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 15:4', lambda: os.path.exists(appointments_path)):
-    ledger_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 16:22', lambda: pathlib.Path(appointments_path).read_text(encoding="utf-8"))
-    ledger_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 17:23', lambda: (ledger_text).split('\n'))
+if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 14:4', lambda: os.path.exists(appointments_path)):
+    ledger_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 15:22', lambda: pathlib.Path(appointments_path).read_text(encoding="utf-8"))
+    ledger_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 16:23', lambda: (ledger_text).split('\n'))
     for ledger_line in ledger_lines:
-        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_contains at line 19:8', lambda: (today) in (ledger_line)):
-            lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 20:20', lambda: (lines) + [ledger_line])
+        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_contains at line 18:8', lambda: (today) in (ledger_line)):
+            lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 19:20', lambda: (lines) + [ledger_line])
 else:
-    lines = (_cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 22:16', lambda: (lines) + ['Appointments ledger not found: ']) + appointments_path)
+    lines = (_cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 21:16', lambda: (lines) + ['Appointments ledger not found: ']) + appointments_path)
 day_list_path = (((planner_dir + '/') + today) + '-day-list.md')
 report_lines = [('# Daily planner — ' + today)]
 for matching_line in lines:
-    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 27:23', lambda: (report_lines) + [matching_line])
-if (_cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.length_of at line 28:4', lambda: len(lines)) == 0):
-    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 29:23', lambda: (report_lines) + ['No dated commitments for today.'])
-if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 30:4', lambda: os.path.exists(day_list_path)):
-    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 31:23', lambda: (report_lines) + [''])
+    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 26:23', lambda: (report_lines) + [matching_line])
+if (_cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.length_of at line 27:4', lambda: len(lines)) == 0):
+    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 28:23', lambda: (report_lines) + ['No dated commitments for today.'])
+if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 29:4', lambda: os.path.exists(day_list_path)):
+    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 30:23', lambda: (report_lines) + [''])
     day_list_line = ('Day list: ' + day_list_path)
-    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 33:23', lambda: (report_lines) + [day_list_line])
-    day_list_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 34:24', lambda: pathlib.Path(day_list_path).read_text(encoding="utf-8"))
-    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 35:23', lambda: (report_lines) + [day_list_text])
-report = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.join_text at line 36:15', lambda: ('\n').join(report_lines))
+    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 32:23', lambda: (report_lines) + [day_list_line])
+    day_list_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 33:24', lambda: pathlib.Path(day_list_path).read_text(encoding="utf-8"))
+    report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 34:23', lambda: (report_lines) + [day_list_text])
+report = report_text(report_lines)
 print(report)

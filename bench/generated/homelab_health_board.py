@@ -2,47 +2,67 @@
 
 from cleartext.runtime import *
 
-proc_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 10:17', lambda: os.environ.get('CLEARTEXT_HEALTH_PROC_DIR', '/proc'))
-min_free_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 11:22', lambda: os.environ.get('CLEARTEXT_HEALTH_MIN_FREE_GB', '5'))
-min_free_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.integer_of_text at line 12:20', lambda: int(min_free_text))
-usage = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.disk_usage at line 14:14', lambda: shutil.disk_usage('/'))
-used_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.floor_divide at line 15:16', lambda: (usage.used) // (1073741824))
-free_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.floor_divide at line 16:16', lambda: (usage.free) // (1073741824))
-total_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.floor_divide at line 17:17', lambda: (usage.total) // (1073741824))
+def detroit_today():
+    try:
+        zone = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.module_function at line 8:15', lambda: _ct_module_call('zoneinfo', 'ZoneInfo', ['America/Detroit']))
+        moment = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.datetime_now_in_zone at line 9:17', lambda: datetime.datetime.now(zone))
+        return moment.strftime('%Y-%m-%d')
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in detroit_today at line 7: {__ct_exc}") from __ct_exc
+def report_text(lines):
+    try:
+        return _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.join_text at line 14:10', lambda: ('\n').join(lines))
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in report_text at line 12: {__ct_exc}") from __ct_exc
+proc_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 11:17', lambda: os.environ.get('CLEARTEXT_HEALTH_PROC_DIR', '/proc'))
+min_free_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 12:22', lambda: os.environ.get('CLEARTEXT_HEALTH_MIN_FREE_GB', '5'))
+min_free_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.integer_of_text at line 13:20', lambda: int(min_free_text))
+usage = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.disk_usage at line 15:14', lambda: shutil.disk_usage('/'))
+used_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.floor_divide at line 16:16', lambda: (usage.used) // (1073741824))
+free_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.floor_divide at line 17:16', lambda: (usage.free) // (1073741824))
+total_gb = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.floor_divide at line 18:17', lambda: (usage.total) // (1073741824))
 load_text = 'unknown'
 load_path = (proc_dir + '/loadavg')
-if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 21:4', lambda: os.path.exists(load_path)):
-    load_line = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 22:20', lambda: pathlib.Path(load_path).read_text(encoding="utf-8"))
-    load_parts = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 23:21', lambda: (load_line).split(' '))
-    load_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.item_at at line 24:20', lambda: (load_parts)[0])
+if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 22:4', lambda: os.path.exists(load_path)):
+    load_line = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 23:20', lambda: pathlib.Path(load_path).read_text(encoding="utf-8"))
+    load_parts = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 24:21', lambda: (load_line).split(' '))
+    load_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.item_at at line 25:20', lambda: (load_parts)[0])
 available_text = 'unknown'
 mem_path = (proc_dir + '/meminfo')
-if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 28:4', lambda: os.path.exists(mem_path)):
-    mem_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 29:19', lambda: pathlib.Path(mem_path).read_text(encoding="utf-8"))
-    mem_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 30:20', lambda: (mem_text).split('\n'))
+if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 29:4', lambda: os.path.exists(mem_path)):
+    mem_text = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 30:19', lambda: pathlib.Path(mem_path).read_text(encoding="utf-8"))
+    mem_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 31:20', lambda: (mem_text).split('\n'))
     for mem_line in mem_lines:
-        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_starts_with at line 32:8', lambda: (mem_line).startswith('MemAvailable:')):
-            mem_parts = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_whitespace at line 33:24', lambda: (mem_line).split())
-            available_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.item_at at line 34:29', lambda: (mem_parts)[1])
+        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_starts_with at line 33:8', lambda: (mem_line).startswith('MemAvailable:')):
+            mem_parts = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_whitespace at line 34:24', lambda: (mem_line).split())
+            available_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.item_at at line 35:29', lambda: (mem_parts)[1])
 uptime_text = 'unknown'
 uptime_path = (proc_dir + '/uptime')
-if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 38:4', lambda: os.path.exists(uptime_path)):
-    uptime_line = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 39:22', lambda: pathlib.Path(uptime_path).read_text(encoding="utf-8"))
-    uptime_parts = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 40:23', lambda: (uptime_line).split(' '))
-    uptime_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.item_at at line 41:22', lambda: (uptime_parts)[0])
+if _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_exists at line 39:4', lambda: os.path.exists(uptime_path)):
+    uptime_line = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.read_file_as_text at line 40:22', lambda: pathlib.Path(uptime_path).read_text(encoding="utf-8"))
+    uptime_parts = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.split_text at line 41:23', lambda: (uptime_line).split(' '))
+    uptime_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.item_at at line 42:22', lambda: (uptime_parts)[0])
 report_lines = ['# Homelab health board']
-disk_line = (((((('root disk: ' + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 44:37', lambda: str(free_gb))) + ' GB free / ') + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 44:83', lambda: str(total_gb))) + ' GB total (') + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 44:130', lambda: str(used_gb))) + ' GB used)')
-report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 45:21', lambda: (report_lines) + [disk_line])
+disk_line = (((((('root disk: ' + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 45:37', lambda: str(free_gb))) + ' GB free / ') + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 45:83', lambda: str(total_gb))) + ' GB total (') + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 45:130', lambda: str(used_gb))) + ' GB used)')
+report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 46:21', lambda: (report_lines) + [disk_line])
 load_line_report = ('load 1m: ' + load_text)
-report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 47:21', lambda: (report_lines) + [load_line_report])
+report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 48:21', lambda: (report_lines) + [load_line_report])
 memory_line = (('memory available: ' + available_text) + ' kB')
-report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 49:21', lambda: (report_lines) + [memory_line])
+report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 50:21', lambda: (report_lines) + [memory_line])
 uptime_line_report = (('uptime: ' + uptime_text) + ' seconds')
-report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 51:21', lambda: (report_lines) + [uptime_line_report])
-report = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.join_text at line 52:15', lambda: ('\n').join(report_lines))
+report_lines = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 52:21', lambda: (report_lines) + [uptime_line_report])
+report = report_text(report_lines)
 print(report)
 if (free_gb < min_free_gb):
-    print((((('WARNING: root free space ' + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 55:41', lambda: str(free_gb))) + ' GB is below threshold ') + min_free_text) + ' GB'))
-    exit_code = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.finish_with_status at line 56:20', lambda: (_ for _ in ()).throw(SystemExit(1)))
+    print((((('WARNING: root free space ' + _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 56:41', lambda: str(free_gb))) + ' GB is below threshold ') + min_free_text) + ' GB'))
+    exit_code = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.finish_with_status at line 57:20', lambda: (_ for _ in ()).throw(SystemExit(1)))
 else:
     print('status: healthy')

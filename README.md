@@ -24,6 +24,12 @@ generated tools and appending one `cleartext-tool-usage-v1` record per tool to
 `bench/results/usage.jsonl` (delivery local; no LLM). The first manual run on 2026-12-25 is in
 that log: all four tools exited 0.
 
+## Shared ClearText helper
+
+`tools/helpers/common.ct` provides `detroit today` and `report text`, used by the PKB auditor,
+daily planner renderer and homelab health board (ClearText `use helpers.common.` flattens them into
+each generated main).
+
 ## Reproducible measurement
 
 The software stack is pinned in `bench/environment.json` and `flake.nix` (Python 3.12.11,

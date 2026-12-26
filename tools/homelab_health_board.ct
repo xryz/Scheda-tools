@@ -2,6 +2,7 @@ using core.
 using io.
 using stdlib.
 using reverse.
+use helpers.common.
 
 # Homelab health board — lightweight host summary for a cron/scheduled status page:
 # root disk free/used, load average, available memory and uptime. Exits 1 when root
@@ -49,7 +50,7 @@ Set memory_line to "memory available: " plus available_text plus " kB".
 Set report_lines to list with using report_lines and memory_line.
 Set uptime_line_report to "uptime: " plus uptime_text plus " seconds".
 Set report_lines to list with using report_lines and uptime_line_report.
-Set report to join text using report_lines and "\n".
+Set report to report text using report_lines.
 Show report.
 If free_gb is less than min_free_gb:
   Show "WARNING: root free space " plus text of using free_gb plus " GB is below threshold " plus min_free_text plus " GB".

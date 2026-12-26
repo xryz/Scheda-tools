@@ -1,0 +1,17 @@
+using core.
+using stdlib.
+using reverse.
+
+# Shared ClearText helpers for the internal tools.
+
+To detroit today:
+  Set zone to module function using "zoneinfo" and "ZoneInfo" and ["America/Detroit"].
+  Set moment to datetime now in zone using zone.
+  return method strftime on moment with "%Y-%m-%d".
+
+To report text:
+  expect lines as unknown.
+  return join text using lines and "\n".
+
+Export detroit today.
+Export report text.

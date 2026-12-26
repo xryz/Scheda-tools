@@ -2,29 +2,47 @@
 
 from cleartext.runtime import *
 
-pkb_root = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 9:17', lambda: os.environ.get('CLEARTEXT_PKB_ROOT', '/opt/pkb'))
+def detroit_today():
+    try:
+        zone = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.module_function at line 8:15', lambda: _ct_module_call('zoneinfo', 'ZoneInfo', ['America/Detroit']))
+        moment = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.datetime_now_in_zone at line 9:17', lambda: datetime.datetime.now(zone))
+        return moment.strftime('%Y-%m-%d')
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in detroit_today at line 7: {__ct_exc}") from __ct_exc
+def report_text(lines):
+    try:
+        return _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.join_text at line 14:10', lambda: ('\n').join(lines))
+    except Exception as __ct_exc:
+        if isinstance(__ct_exc, (StopIteration, StopAsyncIteration)):
+            raise
+        if isinstance(__ct_exc, RuntimeError) and str(__ct_exc).startswith("ClearText runtime error"):
+            raise
+        raise RuntimeError(f"ClearText runtime error in report_text at line 12: {__ct_exc}") from __ct_exc
+pkb_root = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 10:17', lambda: os.environ.get('CLEARTEXT_PKB_ROOT', '/opt/pkb'))
 roots = ['00-meta', '10-inbox', '20-daily', '30-projects', '40-projects', '50-ideas']
-zone = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.module_function at line 11:13', lambda: _ct_module_call('zoneinfo', 'ZoneInfo', ['America/Detroit']))
-moment = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.datetime_now_in_zone at line 12:15', lambda: datetime.datetime.now(zone))
-today = moment.strftime('%Y-%m-%d')
+today = detroit_today()
 problems = []
 for root in roots:
     base = ((pkb_root + '/') + root)
-    files = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.walk_filesystem_paths at line 18:16', lambda: sorted(str(path) for path in pathlib.Path(base).rglob("*") if path.is_file()))
+    files = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.walk_filesystem_paths at line 17:16', lambda: sorted(str(path) for path in pathlib.Path(base).rglob("*") if path.is_file()))
     for file in files:
-        name = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_name at line 20:17', lambda: pathlib.Path(file).name)
-        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_ends_with at line 21:8', lambda: (name).endswith('.md')):
-            note_date = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.find_regular_expression at line 22:24', lambda: (lambda m: m.group(0) if m else "")(re.search('[0-9]{4}-[0-9]{2}-[0-9]{2}', name)))
+        name = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.path_name at line 19:17', lambda: pathlib.Path(file).name)
+        if _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_ends_with at line 20:8', lambda: (name).endswith('.md')):
+            note_date = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.find_regular_expression at line 21:24', lambda: (lambda m: m.group(0) if m else "")(re.search('[0-9]{4}-[0-9]{2}-[0-9]{2}', name)))
             if (note_date > today):
                 problem = (((((file + ': dated ') + note_date) + ', which is in the FUTURE (today ') + today) + ')')
-                problems = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 25:25', lambda: (problems) + [problem])
-if (_cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.length_of at line 27:4', lambda: len(problems)) > 0):
-    problem_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.length_of at line 28:24', lambda: len(problems))
-    count_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 29:21', lambda: str(problem_count))
+                problems = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.list_with at line 24:25', lambda: (problems) + [problem])
+if (_cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.length_of at line 26:4', lambda: len(problems)) > 0):
+    problem_count = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.length_of at line 27:24', lambda: len(problems))
+    count_text = _cleartext_interop_guard('cleartext.reverse@0.1.0:reverse.text_of at line 28:21', lambda: str(problem_count))
     header = (((('PKB date audit — ' + today) + ' — ') + count_text) + ' future-dated note(s):')
     print(header)
     for problem in problems:
         print(('  * ' + problem))
-    exit_code = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.finish_with_status at line 34:20', lambda: (_ for _ in ()).throw(SystemExit(1)))
+    exit_code = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.finish_with_status at line 33:20', lambda: (_ for _ in ()).throw(SystemExit(1)))
 else:
     print((('PKB date audit — ' + today) + ' — clean'))

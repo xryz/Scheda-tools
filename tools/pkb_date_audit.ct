@@ -2,15 +2,14 @@ using core.
 using io.
 using stdlib.
 using reverse.
+use helpers.common.
 
 # PKB date auditor — flags note filenames whose YYYY-MM-DD date is in the future.
 # Ported from ~/.hermes/bin/pkb_date_audit.py as the first internal ClearText tool.
 
 Set pkb_root to environment variable or using "CLEARTEXT_PKB_ROOT" and "/opt/pkb".
 Set roots to ["00-meta", "10-inbox", "20-daily", "30-projects", "40-projects", "50-ideas"].
-Set zone to module function using "zoneinfo" and "ZoneInfo" and ["America/Detroit"].
-Set moment to datetime now in zone using zone.
-Set today to method strftime on moment with "%Y-%m-%d".
+Set today to detroit today.
 Set problems to [].
 
 Repeat for each root in roots:
