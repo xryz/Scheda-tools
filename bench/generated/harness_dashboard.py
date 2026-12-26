@@ -2,7 +2,7 @@
 
 from cleartext.runtime import *
 
-snapshot_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 9:21', lambda: os.environ.get('CLEARTEXT_SNAPSHOT_DIR', '/root/.hermes/cache/scratch'))
+snapshot_dir = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 9:21', lambda: os.environ.get('CLEARTEXT_SNAPSHOT_DIR', '/root/work/cleartext-snapshots'))
 snapshot_path = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.environment_variable_or at line 10:22', lambda: os.environ.get('CLEARTEXT_SNAPSHOT', ''))
 candidates = _cleartext_interop_guard('cleartext.stdlib@0.2.0:stdlib.walk_filesystem_paths at line 11:19', lambda: sorted(str(path) for path in pathlib.Path(snapshot_dir).rglob("*") if path.is_file()))
 for file in candidates:

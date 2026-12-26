@@ -6,7 +6,7 @@ using reverse.
 # ClearText harness dashboard — renders the latest full-project compile snapshot
 # as a small static HTML page. Uses only stdlib; runs as a daily/scheduled job.
 
-Set snapshot_dir to environment variable or using "CLEARTEXT_SNAPSHOT_DIR" and "/root/.hermes/cache/scratch".
+Set snapshot_dir to environment variable or using "CLEARTEXT_SNAPSHOT_DIR" and "/root/work/cleartext-snapshots".
 Set snapshot_path to environment variable or using "CLEARTEXT_SNAPSHOT" and "".
 Set candidates to walk filesystem paths using snapshot_dir.
 Repeat for each file in candidates:
