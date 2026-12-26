@@ -26,9 +26,10 @@ that log: all four tools exited 0.
 
 ## Shared ClearText helper
 
-`tools/helpers/common.ct` provides `detroit today` and `report text`, used by the PKB auditor,
-daily planner renderer and homelab health board (ClearText `use helpers.common.` flattens them into
-each generated main).
+`tools/helpers/common.ct` provides `detroit today`, `report text`, and `environment fallback`, used
+by all four tools (ClearText `use helpers.common.` flattens them into each generated main). The
+harness dashboard reads the durable snapshot directory `/root/work/cleartext-snapshots` (latest:
+v34, compile_ok 738 / failures 11).
 
 ## Reproducible measurement
 
