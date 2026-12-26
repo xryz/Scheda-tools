@@ -35,3 +35,17 @@ python bench/measure.py --tool tools/pkb_date_audit.ct --mode cli
 The lock currently records the internal path `/opt/cleartext-core`; a peer elsewhere passes
 `--override-input cleartext-core path:/path/to/cleartext-core` (the compiler source hash in
 `bench/environment.json` is the actual software contract).
+
+
+## Local-context container (tested on macOS arm64 via Colima)
+
+When both checkouts are already present (no private Forgejo credentials in the build), use
+`Dockerfile.local` + `build-local.sh`:
+
+```sh
+CLEARTEXT_CORE_DIR=/path/to/cleartext-core PLATFORM=linux/arm64 \
+  bash environments/build-local.sh
+```
+
+Verified on kristophers-mac-mini (macOS 26.3, Colima Linux arm64, Docker 29.5.2): the container
+compiled and ran the PKB auditor with exit 0 and matched the pinned compiler source hash.
