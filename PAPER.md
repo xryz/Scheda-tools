@@ -109,6 +109,6 @@ Environments: `flake.nix` + `flake.lock`, `environments/Dockerfile`, `environmen
 
 ## Cross-host verification
 
-- **NixOS homelab (x86_64-linux):** `nix develop` flake shell builds ClearText from source; Python 3.12.12; all four tools measured.
+- **NixOS homelab (x86_64-linux):** `nix develop` flake shell builds ClearText from source; Python 3.12.12; all four tools measured. `nix build .#default` produces `cleartext-0.7.0b1` and its CLI runs.
 - **macOS arm64 / Colima Linux 29.5.2:** local-context Docker build (`environments/build-local.sh`) ran the PKB auditor in-container with exit 0 and matched the compiler source hash; `nixos/nix` arm64 container ran the flake shell successfully.
 - **Desktop / WSL2:** probed; Docker Desktop Linux engine not running and WSL has no Docker/Nix integration yet, so not yet verified there.
