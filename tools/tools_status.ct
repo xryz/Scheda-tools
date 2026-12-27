@@ -1,0 +1,43 @@
+using core.
+using io.
+using stdlib.
+using reverse.
+use helpers.common.
+
+# ClearText tools status — summarizes the newest usage record per internal tool
+# from bench/results/usage.jsonl; exits 1 when any tool is missing or last failed.
+
+Set log_path to environment fallback using "CLEARTEXT_USAGE_LOG" and "/opt/cleartext-tools/bench/results/usage.jsonl".
+Set tool_names to ["pkb_date_audit", "harness_dashboard", "daily_planner_renderer", "homelab_health_board"].
+Set latest to {}.
+If path exists using log_path:
+  Set usage_text to read file as text using log_path.
+  Set usage_lines to split text using usage_text and "\n".
+  Repeat for each usage_line in usage_lines:
+    If length of using usage_line is greater than 0:
+      Set record to json value from text using usage_line.
+      Set record_tool to record["tool"].
+      Set latest to map put using latest and record_tool and record.
+
+Set problems to [].
+Set report_lines to ["# ClearText tools status"].
+Repeat for each tool_name in tool_names:
+  If map has using latest and tool_name:
+    Set record to map value using latest and tool_name.
+    Set tool_exit to record["exit_code"].
+    Set duration_text to text of using record["duration_ms"].
+    Set ran_at to record["ran_at"].
+    Set exit_text to text of using tool_exit.
+    Set status_line to tool_name plus ": exit " plus exit_text plus " in " plus duration_text plus " ms at " plus ran_at.
+    Set report_lines to list with using report_lines and status_line.
+    If tool_exit is greater than 0:
+      Set problems to list with using problems and tool_name.
+  Otherwise:
+    Set missing_line to tool_name plus ": no usage record".
+    Set report_lines to list with using report_lines and missing_line.
+    Set problems to list with using problems and tool_name.
+
+Set report to report text using report_lines.
+Show report.
+If length of using problems is greater than 0:
+  Set exit_code to finish with status using 1.

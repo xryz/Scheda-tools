@@ -11,6 +11,7 @@ pre-public-release proof that the language is used daily.
 | ClearText harness dashboard | `tools/harness_dashboard.ct` | implemented, tested, measured |
 | Homelab health board | `tools/homelab_health_board.ct` | implemented, tested, measured |
 | Daily planner renderer | `tools/daily_planner_renderer.ct` | implemented, tested, measured |
+| ClearText tools status | `tools/tools_status.ct` | implemented, tested, measured |
 
 All four candidates are implemented, fixture-tested, and emitted as thin Python mains importing the shared `cleartext.runtime` prelude (see core `src/cleartext/runtime.py`). The PKB auditor is a direct port of `~/.hermes/bin/pkb_date_audit.py`; it reads
 `CLEARTEXT_PKB_ROOT` (default `/opt/pkb`) and exits 1 when a note filename carries
