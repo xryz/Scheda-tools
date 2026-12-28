@@ -1,0 +1,66 @@
+{
+  "schema": "cleartext-bench-result-v1",
+  "measured_at": "2026-12-28T02:41:56+00:00",
+  "tool": "tools/harness_dashboard.ct",
+  "source_bytes": 3345,
+  "source_lines": 50,
+  "source_sha256": "c4ce3ea6a8f608580ff49b0bcd2c57bd531b1d9551ab5c73effc4b0e696c82bd",
+  "environment": {
+    "expected": {
+      "schema": "cleartext-bench-env-v1",
+      "created_at": "2026-12-25T04:46:43+00:00",
+      "software": {
+        "python": "3.12",
+        "cleartext_core_version": "0.7.0b1",
+        "cleartext_core_commit": "e5affc7",
+        "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
+        "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)",
+        "cleartext_core_compiler_sha256": "199887081c3a101a54412ad9f25a0e483aa33dd8d16fffc2babbc9302dac00d9",
+        "python_exact_last_measured": "3.12.11",
+        "python_note": "3.12.x series; exact patch is recorded per result. Flake (nixpkgs 25.05) currently supplies 3.12.12; uv venv and Dockerfile use 3.12.11."
+      },
+      "toolchain_commands": {
+        "compile": "/opt/cleartext-core/.venv/bin/cleartext compile <file.ct> --stdout",
+        "run": "python3 <generated.py>"
+      },
+      "notes": "System hardware/OS are recorded per result and are not part of the portable software lock. The container definition is in environments/Dockerfile."
+    },
+    "actual_software": {
+      "python": "3.12",
+      "python_exact": "3.12.11",
+      "cleartext_core_version": "0.7.0b1",
+      "cleartext_core_commit": "e5affc7672da96cce8b112d0fca8afd8c65d6a80",
+      "cleartext_core_compiler_sha256": "199887081c3a101a54412ad9f25a0e483aa33dd8d16fffc2babbc9302dac00d9",
+      "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8"
+    },
+    "environment_match": true,
+    "mismatches": []
+  },
+  "system": {
+    "platform": "Linux-6.12.63-x86_64-with-glibc2.40",
+    "system": "Linux",
+    "release": "6.12.63",
+    "machine": "x86_64",
+    "cpu_model": "QEMU Virtual CPU version 2.5+",
+    "cpu_count": 4,
+    "memory_total_kb": 4012488,
+    "host_id": "677964483c1c",
+    "tz": "UTC"
+  },
+  "metrics": {
+    "compile_time_ms": 288.81,
+    "recompile_time_ms": 295.7,
+    "generated_python_bytes": 6559,
+    "generated_python_lines": 73,
+    "generated_python_sha256": "ec00f47146b5d9211fda93000ad9802d2861e040c02008f91218a3c867614a02",
+    "exit_code": 0,
+    "stdout_bytes": 102,
+    "stdout_preview": "Harness dashboard written to /opt/cleartext-tools/dashboard/latest.html (compile_ok 738, failures 11)\n",
+    "stderr_preview": "",
+    "start_to_usable_ms": 263.05,
+    "run_time_ms": 290.08,
+    "peak_rss_mb": 28.87,
+    "idle_cpu_pct": null,
+    "mode": "cli"
+  }
+}
