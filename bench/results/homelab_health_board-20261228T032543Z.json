@@ -1,0 +1,66 @@
+{
+  "schema": "cleartext-bench-result-v1",
+  "measured_at": "2026-12-28T03:25:43+00:00",
+  "tool": "tools/homelab_health_board.ct",
+  "source_bytes": 2763,
+  "source_lines": 59,
+  "source_sha256": "c9c2bd3b049a7161961089ae4868aacdd5c0328f3c2c8c9d9416c08b1ac64f19",
+  "environment": {
+    "expected": {
+      "schema": "cleartext-bench-env-v1",
+      "created_at": "2026-12-25T04:46:43+00:00",
+      "software": {
+        "python": "3.12",
+        "cleartext_core_version": "0.7.0b1",
+        "cleartext_core_commit": "24616e8",
+        "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
+        "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)",
+        "cleartext_core_compiler_sha256": "2854aa7b5fc9634c2059973be470dbe36260e372052e1aedc60ceccc82e30192",
+        "python_exact_last_measured": "3.12.11",
+        "python_note": "3.12.x series; exact patch is recorded per result. Flake (nixpkgs 25.05) currently supplies 3.12.12; uv venv and Dockerfile use 3.12.11."
+      },
+      "toolchain_commands": {
+        "compile": "/opt/cleartext-core/.venv/bin/cleartext compile <file.ct> --stdout",
+        "run": "python3 <generated.py>"
+      },
+      "notes": "System hardware/OS are recorded per result and are not part of the portable software lock. The container definition is in environments/Dockerfile."
+    },
+    "actual_software": {
+      "python": "3.12",
+      "python_exact": "3.12.11",
+      "cleartext_core_version": "0.7.0b1",
+      "cleartext_core_commit": "24616e834d7f356649ee826cc4436dd057c72395",
+      "cleartext_core_compiler_sha256": "2854aa7b5fc9634c2059973be470dbe36260e372052e1aedc60ceccc82e30192",
+      "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8"
+    },
+    "environment_match": true,
+    "mismatches": []
+  },
+  "system": {
+    "platform": "Linux-6.12.63-x86_64-with-glibc2.40",
+    "system": "Linux",
+    "release": "6.12.63",
+    "machine": "x86_64",
+    "cpu_model": "QEMU Virtual CPU version 2.5+",
+    "cpu_count": 4,
+    "memory_total_kb": 4012488,
+    "host_id": "677964483c1c",
+    "tz": "UTC"
+  },
+  "metrics": {
+    "compile_time_ms": 299.18,
+    "recompile_time_ms": 316.2,
+    "generated_python_bytes": 6556,
+    "generated_python_lines": 77,
+    "generated_python_sha256": "00c22f417a328ddcd0924b509e09696f20fb44dc522c3794b0307bcf9d8e9db0",
+    "exit_code": 0,
+    "stdout_bytes": 157,
+    "stdout_preview": "# Homelab health board\nroot disk: 6 GB free / 62 GB total (53 GB used)\nload 1m: 1.23\nmemory available: 1035908 kB\nuptime: 2446338.99 seconds\nstatus: healthy\n",
+    "stderr_preview": "",
+    "start_to_usable_ms": 256.64,
+    "run_time_ms": 285.45,
+    "peak_rss_mb": 29.09,
+    "idle_cpu_pct": null,
+    "mode": "cli"
+  }
+}
