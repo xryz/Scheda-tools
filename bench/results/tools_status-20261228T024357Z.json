@@ -1,0 +1,66 @@
+{
+  "schema": "cleartext-bench-result-v1",
+  "measured_at": "2026-12-28T02:43:57+00:00",
+  "tool": "tools/tools_status.ct",
+  "source_bytes": 1938,
+  "source_lines": 43,
+  "source_sha256": "9e3f2c0cb4331b5cd0aadc9679ab2278fe0af024dd44971e2690553564c86654",
+  "environment": {
+    "expected": {
+      "schema": "cleartext-bench-env-v1",
+      "created_at": "2026-12-25T04:46:43+00:00",
+      "software": {
+        "python": "3.12",
+        "cleartext_core_version": "0.7.0b1",
+        "cleartext_core_commit": "312037c",
+        "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
+        "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)",
+        "cleartext_core_compiler_sha256": "ab06c9cd1bd9336eb1c1e27e0af26a0a1e847be91d40432bd7f0ee767aa9db9b",
+        "python_exact_last_measured": "3.12.11",
+        "python_note": "3.12.x series; exact patch is recorded per result. Flake (nixpkgs 25.05) currently supplies 3.12.12; uv venv and Dockerfile use 3.12.11."
+      },
+      "toolchain_commands": {
+        "compile": "/opt/cleartext-core/.venv/bin/cleartext compile <file.ct> --stdout",
+        "run": "python3 <generated.py>"
+      },
+      "notes": "System hardware/OS are recorded per result and are not part of the portable software lock. The container definition is in environments/Dockerfile."
+    },
+    "actual_software": {
+      "python": "3.12",
+      "python_exact": "3.12.11",
+      "cleartext_core_version": "0.7.0b1",
+      "cleartext_core_commit": "312037c812cbe02cd5bc0e6322d42b342393453a",
+      "cleartext_core_compiler_sha256": "ab06c9cd1bd9336eb1c1e27e0af26a0a1e847be91d40432bd7f0ee767aa9db9b",
+      "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8"
+    },
+    "environment_match": true,
+    "mismatches": []
+  },
+  "system": {
+    "platform": "Linux-6.12.63-x86_64-with-glibc2.40",
+    "system": "Linux",
+    "release": "6.12.63",
+    "machine": "x86_64",
+    "cpu_model": "QEMU Virtual CPU version 2.5+",
+    "cpu_count": 4,
+    "memory_total_kb": 4012488,
+    "host_id": "677964483c1c",
+    "tz": "UTC"
+  },
+  "metrics": {
+    "compile_time_ms": 297.85,
+    "recompile_time_ms": 284.77,
+    "generated_python_bytes": 4870,
+    "generated_python_lines": 65,
+    "generated_python_sha256": "9cd3842bd2ac028c91ab605c87bc387a7a1cfb985c49d1216bfe4e9e282e74e4",
+    "exit_code": 0,
+    "stdout_bytes": 302,
+    "stdout_preview": "# ClearText tools status\npkb_date_audit: exit 0 in 1294.23 ms at 2026-12-27T08:00:57+00:00\nharness_dashboard: exit 0 in 478.35 ms at 2026-12-27T08:00:57+00:00\ndaily_planner_renderer: exit 0 in 314.78 ms at 2026-12-27T08:00:57+00:00\nhomelab_health_board: exit 0 in 356.1 ms at 2026-12-27T08:00:58+00:00\n",
+    "stderr_preview": "",
+    "start_to_usable_ms": 265.14,
+    "run_time_ms": 296.22,
+    "peak_rss_mb": 28.93,
+    "idle_cpu_pct": null,
+    "mode": "cli"
+  }
+}
