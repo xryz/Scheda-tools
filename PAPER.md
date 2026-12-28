@@ -20,7 +20,7 @@ the mains that use them.
 
 - Python: 3.12
 - cleartext-core: 0.7.0b1 at `9ff9264`
-- core compiler source SHA-256: `3aba67a05f6ed29bf79c1068ec5e357c7989e74af794ad14820c8a3feb70ef29`
+- core compiler source SHA-256: `8fcdafb67c9dc8cd429bcb97cbc6d856ea66de83da715951d78442f07a99fb29`
 - core `uv.lock` SHA-256: `938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8`
 - environment contract: `bench/environment.json` (measure.py refuses drift)
 
