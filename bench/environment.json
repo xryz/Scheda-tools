@@ -4,7 +4,7 @@
   "software": {
     "python": "3.12",
     "cleartext_core_version": "0.7.0b1",
-    "cleartext_core_commit": "ac7787c",
+    "cleartext_core_commit": "a1051eb",
     "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
     "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)",
     "cleartext_core_compiler_sha256": "538aeecd6eec7c8b35f50d272782010f3fa82c70b98db82f72d952b6539fc9ec",
