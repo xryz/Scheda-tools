@@ -2,15 +2,15 @@
 set -euo pipefail
 
 TOOLS_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-CORE_DIR="${CLEARTEXT_CORE_DIR:-/opt/cleartext-core}"
-IMAGE="${IMAGE:-cleartext-bench-local}"
+CORE_DIR="${SCHEDA_CORE_DIR:-/opt/scheda-core}"
+IMAGE="${IMAGE:-scheda-bench-local}"
 PLATFORM="${PLATFORM:-}"
 CONTEXT="$(mktemp -d)"
 trap 'rm -rf "$CONTEXT"' EXIT
 
-mkdir -p "$CONTEXT/cleartext-core" "$CONTEXT/cleartext-tools"
-rsync -a --exclude .git --exclude .venv --exclude __pycache__ "$CORE_DIR/" "$CONTEXT/cleartext-core/"
-rsync -a --exclude .git --exclude __pycache__ "$TOOLS_DIR/" "$CONTEXT/cleartext-tools/"
+mkdir -p "$CONTEXT/scheda-core" "$CONTEXT/scheda-tools"
+rsync -a --exclude .git --exclude .venv --exclude __pycache__ "$CORE_DIR/" "$CONTEXT/scheda-core/"
+rsync -a --exclude .git --exclude __pycache__ "$TOOLS_DIR/" "$CONTEXT/scheda-tools/"
 
 build_args=()
 if [ -n "$PLATFORM" ]; then

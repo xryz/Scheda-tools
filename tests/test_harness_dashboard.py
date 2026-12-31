@@ -26,8 +26,8 @@ class HarnessDashboardTests(unittest.TestCase):
             out_dir = base / "dashboard"
             env = dict(
                 os.environ,
-                CLEARTEXT_SNAPSHOT=str(snapshot),
-                CLEARTEXT_DASHBOARD_DIR=str(out_dir),
+                SCHEDA_SNAPSHOT=str(snapshot),
+                SCHEDA_DASHBOARD_DIR=str(out_dir),
             )
             result = subprocess.run(
                 [sys.executable, str(GENERATED)],

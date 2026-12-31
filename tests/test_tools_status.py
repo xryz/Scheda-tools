@@ -21,7 +21,7 @@ class ToolsStatusTests(unittest.TestCase):
                 "".join(json.dumps(record) + "\n" for record in records),
                 encoding="utf-8",
             )
-            env = dict(os.environ, CLEARTEXT_USAGE_LOG=str(log_path))
+            env = dict(os.environ, SCHEDA_USAGE_LOG=str(log_path))
             return subprocess.run(
                 [sys.executable, str(GENERATED)],
                 env=env,
@@ -33,7 +33,7 @@ class ToolsStatusTests(unittest.TestCase):
     def test_reports_latest_records_for_all_tools(self) -> None:
         records = [
             {
-                "schema": "cleartext-tool-usage-v1",
+                "schema": "scheda-tool-usage-v1",
                 "ran_at": "2026-12-26T08:00:00+00:00",
                 "tool": tool,
                 "exit_code": 0,
@@ -53,7 +53,7 @@ class ToolsStatusTests(unittest.TestCase):
     def test_missing_tool_is_a_problem(self) -> None:
         result = self._run([
             {
-                "schema": "cleartext-tool-usage-v1",
+                "schema": "scheda-tool-usage-v1",
                 "ran_at": "2026-12-26T08:00:00+00:00",
                 "tool": "pkb_date_audit",
                 "exit_code": 0,

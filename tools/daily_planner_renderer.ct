@@ -8,7 +8,7 @@ use helpers.common.
 # appointments ledger, plus a pointer to today's day-list note when present.
 
 Set today to detroit today.
-Set planner_dir to environment fallback using "CLEARTEXT_PLANNER_DIR" and "/opt/pkb/40-projects/daily-planner".
+Set planner_dir to environment fallback using "SCHEDA_PLANNER_DIR" and "/opt/pkb/40-projects/daily-planner".
 Set appointments_path to planner_dir plus "/appointments.md".
 Set lines to [].
 If path exists using appointments_path:

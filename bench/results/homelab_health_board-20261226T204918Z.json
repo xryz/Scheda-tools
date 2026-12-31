@@ -1,5 +1,5 @@
 {
-  "schema": "cleartext-bench-result-v1",
+  "schema": "scheda-bench-result-v1",
   "measured_at": "2026-12-26T20:49:18+00:00",
   "tool": "tools/homelab_health_board.ct",
   "source_bytes": 2769,
@@ -7,20 +7,20 @@
   "source_sha256": "14a0e6749fa08859355e10830109e48570cf4df75684faa7b3a73c50b09a7956",
   "environment": {
     "expected": {
-      "schema": "cleartext-bench-env-v1",
+      "schema": "scheda-bench-env-v1",
       "created_at": "2026-12-25T04:46:43+00:00",
       "software": {
         "python": "3.12",
-        "cleartext_core_version": "0.7.0b1",
-        "cleartext_core_commit": "9ff9264",
-        "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
+        "scheda_core_version": "0.7.0b1",
+        "scheda_core_commit": "9ff9264",
+        "scheda_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
         "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)",
-        "cleartext_core_compiler_sha256": "2a23871566d045e2c5c7312e35a482a8340c34a444984aea32e2fb4f6a7e4366",
+        "scheda_core_compiler_sha256": "2a23871566d045e2c5c7312e35a482a8340c34a444984aea32e2fb4f6a7e4366",
         "python_exact_last_measured": "3.12.11",
         "python_note": "3.12.x series; exact patch is recorded per result. Flake (nixpkgs 25.05) currently supplies 3.12.12; uv venv and Dockerfile use 3.12.11."
       },
       "toolchain_commands": {
-        "compile": "/opt/cleartext-core/.venv/bin/cleartext compile <file.ct> --stdout",
+        "compile": "/opt/scheda-core/.venv/bin/scheda compile <file.ct> --stdout",
         "run": "python3 <generated.py>"
       },
       "notes": "System hardware/OS are recorded per result and are not part of the portable software lock. The container definition is in environments/Dockerfile."
@@ -28,10 +28,10 @@
     "actual_software": {
       "python": "3.12",
       "python_exact": "3.12.11",
-      "cleartext_core_version": "0.7.0b1",
-      "cleartext_core_commit": "9ff926444e63e193cfbe61d02d39fcd6a2dcdf39",
-      "cleartext_core_compiler_sha256": "2a23871566d045e2c5c7312e35a482a8340c34a444984aea32e2fb4f6a7e4366",
-      "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8"
+      "scheda_core_version": "0.7.0b1",
+      "scheda_core_commit": "9ff926444e63e193cfbe61d02d39fcd6a2dcdf39",
+      "scheda_core_compiler_sha256": "2a23871566d045e2c5c7312e35a482a8340c34a444984aea32e2fb4f6a7e4366",
+      "scheda_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8"
     },
     "environment_match": true,
     "mismatches": []

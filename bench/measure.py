@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure a ClearText tool and write a reproducible JSON result.
+"""Measure a Scheda tool and write a reproducible JSON result.
 
 Reads bench/environment.json (the pinned software stack), compiles the .ct
 source twice (cold and warm compile), runs the generated Python, and records
@@ -28,7 +28,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CORE = Path(os.environ.get("CLEARTEXT_CORE_DIR", "/opt/cleartext-core"))
+DEFAULT_CORE = Path(os.environ.get("SCHEDA_CORE_DIR", "/opt/scheda-core"))
 CLOCK_TICKS = os.sysconf("SC_CLK_TCK")
 
 
@@ -71,7 +71,7 @@ def actual_software(core: Path) -> dict:
     compiler_hash = None
     try:
         files = sorted(
-            path for path in (core / "src" / "cleartext").rglob("*")
+            path for path in (core / "src" / "scheda").rglob("*")
             if path.is_file() and path.suffix in {".py", ".toml"}
         ) + [core / "pyproject.toml"]
         digest = hashlib.sha256()
@@ -86,10 +86,10 @@ def actual_software(core: Path) -> dict:
     return {
         "python": python_series,
         "python_exact": python_version,
-        "cleartext_core_version": version,
-        "cleartext_core_commit": commit,
-        "cleartext_core_compiler_sha256": compiler_hash,
-        "cleartext_core_uv_lock_sha256": sha256_file(lock) if lock.exists() else None,
+        "scheda_core_version": version,
+        "scheda_core_commit": commit,
+        "scheda_core_compiler_sha256": compiler_hash,
+        "scheda_core_uv_lock_sha256": sha256_file(lock) if lock.exists() else None,
     }
 
 
@@ -123,11 +123,11 @@ def system_snapshot() -> dict:
     }
 
 
-def compile_tool(cleartext: Path, core: Path, generated: Path) -> dict:
-    binary = core / ".venv" / "bin" / "cleartext"
+def compile_tool(scheda: Path, core: Path, generated: Path) -> dict:
+    binary = core / ".venv" / "bin" / "scheda"
     if not binary.exists():
-        binary = Path(subprocess.check_output(["which", "cleartext"], text=True).strip())
-    command = [str(binary), "compile", str(cleartext), "--stdout"]
+        binary = Path(subprocess.check_output(["which", "scheda"], text=True).strip())
+    command = [str(binary), "compile", str(scheda), "--stdout"]
     timings = []
     python_source = ""
     for _ in range(2):
@@ -326,7 +326,7 @@ def main() -> int:
     actual = actual_software(core)
     expected_software = expected.get("software", {})
     mismatches = []
-    for key in ("python", "cleartext_core_version", "cleartext_core_compiler_sha256"):
+    for key in ("python", "scheda_core_version", "scheda_core_compiler_sha256"):
         if expected_software.get(key) != actual.get(key):
             mismatches.append(
                 {"field": key, "expected": expected_software.get(key), "actual": actual.get(key)}
@@ -351,7 +351,7 @@ def main() -> int:
         )
 
     record = {
-        "schema": "cleartext-bench-result-v1",
+        "schema": "scheda-bench-result-v1",
         "measured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "tool": str(tool.relative_to(ROOT)) if str(tool).startswith(str(ROOT)) else str(tool),
         "source_bytes": len(source_text.encode("utf-8")),

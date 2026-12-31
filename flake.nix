@@ -1,15 +1,15 @@
 {
-  description = "ClearText internal tools — pinned benchmark environment";
+  description = "Scheda internal tools — pinned benchmark environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.05";
-    cleartext-core = {
-      url = "path:/opt/cleartext-core";
+    scheda-core = {
+      url = "path:/opt/scheda-core";
       flake = false;
     };
   };
 
-  outputs = { self, nixpkgs, cleartext-core }:
+  outputs = { self, nixpkgs, scheda-core }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
@@ -17,28 +17,28 @@
       packages = forAllSystems (pkgs:
         let
           python = pkgs.python312;
-          cleartextCoreSource = builtins.path { path = cleartext-core; name = "cleartext-core-source"; };
-          cleartext = python.pkgs.buildPythonApplication {
-            pname = "cleartext";
+          schedaCoreSource = builtins.path { path = scheda-core; name = "scheda-core-source"; };
+          scheda = python.pkgs.buildPythonApplication {
+            pname = "scheda";
             version = "0.7.0b1";
-            src = cleartextCoreSource;
+            src = schedaCoreSource;
             format = "pyproject";
             nativeBuildInputs = [ pkgs.python312Packages.hatchling ];
             doCheck = false;
             pythonImportsCheck = [ ];
           };
         in {
-          default = cleartext;
+          default = scheda;
         });
 
       devShells = forAllSystems (pkgs:
         let
           python = pkgs.python312;
-          cleartextCoreSource = builtins.path { path = cleartext-core; name = "cleartext-core-source"; };
-          cleartext = pkgs.python312.pkgs.buildPythonApplication {
-            pname = "cleartext";
+          schedaCoreSource = builtins.path { path = scheda-core; name = "scheda-core-source"; };
+          scheda = pkgs.python312.pkgs.buildPythonApplication {
+            pname = "scheda";
             version = "0.7.0b1";
-            src = cleartextCoreSource;
+            src = schedaCoreSource;
             format = "pyproject";
             nativeBuildInputs = [ pkgs.python312Packages.hatchling ];
             doCheck = false;
@@ -46,10 +46,10 @@
           };
         in {
           default = pkgs.mkShell {
-            packages = [ python cleartext pkgs.uv ];
+            packages = [ python scheda pkgs.uv ];
             shellHook = ''
-              export CLEARTEXT_CORE_DIR=${cleartextCoreSource}
-              echo "ClearText bench shell — python $(python --version 2>&1); compiler: $(cleartext --help | head -1)"
+              export SCHEDA_CORE_DIR=${schedaCoreSource}
+              echo "Scheda bench shell — python $(python --version 2>&1); compiler: $(scheda --help | head -1)"
               echo "Software lock: bench/environment.json (compiler source hash)"
             '';
           };

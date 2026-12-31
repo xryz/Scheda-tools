@@ -2,7 +2,7 @@ using core.
 using stdlib.
 using reverse.
 
-# Shared ClearText helpers for the internal tools.
+# Shared Scheda helpers for the internal tools.
 
 To detroit today:
   Set zone to module function using "zoneinfo" and "ZoneInfo" and ["America/Detroit"].

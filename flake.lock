@@ -1,15 +1,15 @@
 {
   "nodes": {
-    "cleartext-core": {
+    "scheda-core": {
       "flake": false,
       "locked": {
         "lastModified": 0,
         "narHash": "sha256-t403NPPonJNpKcwdFHxH9rwRkDbRobVkbmAxaI4bF28=",
-        "path": "/opt/cleartext-core",
+        "path": "/opt/scheda-core",
         "type": "path"
       },
       "original": {
-        "path": "/opt/cleartext-core",
+        "path": "/opt/scheda-core",
         "type": "path"
       }
     },
@@ -31,7 +31,7 @@
     },
     "root": {
       "inputs": {
-        "cleartext-core": "cleartext-core",
+        "scheda-core": "scheda-core",
         "nixpkgs": "nixpkgs"
       }
     }

@@ -1,25 +1,25 @@
-# Runnable paper — ClearText internal tools
+# Runnable paper — Scheda internal tools
 
-Measured: latest runs in `bench/results/` (schema `cleartext-bench-result-v1`).
+Measured: latest runs in `bench/results/` (schema `scheda-bench-result-v1`).
 
 ## Claim
 
-Four real cabinet tools are written in ClearText, compiled by the pinned core compiler, and run as
+Four real cabinet tools are written in Scheda, compiled by the pinned core compiler, and run as
 thin Python mains importing a shared runtime prelude. Each is fixture-tested and measured with a
 reproducible harness; the software stack is locked in `bench/environment.json`.
 
 ## Shared runtime architecture
 
-Generated Python emits a thin main (`from cleartext.runtime import *`) plus the converted CT
+Generated Python emits a thin main (`from scheda.runtime import *`) plus the converted CT
 program; the prelude of stdlib imports and helper definitions lives once in
-`cleartext-core/src/cleartext/runtime.py` (installed with the core). Shared CT helpers
+`scheda-core/src/scheda/runtime.py` (installed with the core). Shared CT helpers
 (`tools/helpers/common.ct`: Detroit date, report text join, environment fallback) are flattened into
 the mains that use them.
 
 ## Pinned software stack
 
 - Python: 3.12
-- cleartext-core: 0.7.0b1 at `9ff9264`
+- scheda-core: 0.7.0b1 at `9ff9264`
 - core compiler source SHA-256: `b9e09adb3472734ac8d6a1685abee0299fb2a95b6d4a164ba84e433c3d831cfd`
 - core `uv.lock` SHA-256: `938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8`
 - environment contract: `bench/environment.json` (measure.py refuses drift)
@@ -27,7 +27,7 @@ the mains that use them.
 
 ## PKB date auditor
 
-Flags future-dated note filenames; root via CLEARTEXT_PKB_ROOT.
+Flags future-dated note filenames; root via SCHEDA_PKB_ROOT.
 
 | Metric | Value |
 |---|---:|
@@ -43,7 +43,7 @@ Flags future-dated note filenames; root via CLEARTEXT_PKB_ROOT.
 Result: `bench/results/pkb_date_audit-20261226T211418Z.json` · source SHA-256 `b24e60adab590bed5b2d3b3a5723a39ec225085102487d4c2cf8d28b4bf8ce31` · generated SHA-256 `1892d88f9985439ed3f5b7b7f3f35acaefe85a7c44f589085c8cec06f2368930`.
 
 
-## ClearText harness dashboard
+## Scheda harness dashboard
 
 Renders newest compile snapshot JSON to dashboard/latest.html/index.html.
 
@@ -99,15 +99,15 @@ Result: `bench/results/homelab_health_board-20261226T211421Z.json` · source SHA
 
 ## Cross-host verification
 
-- **NixOS homelab (x86_64-linux):** `nix develop` flake shell builds ClearText from source; Python 3.12.12; `nix build .#default` produces `cleartext-0.7.0b1` and its CLI runs.
+- **NixOS homelab (x86_64-linux):** `nix develop` flake shell builds Scheda from source; Python 3.12.12; `nix build .#default` produces `scheda-0.7.0b1` and its CLI runs.
 - **macOS arm64 / Colima Linux 29.5.2:** local-context Docker build (`environments/build-local.sh`) ran the PKB auditor in-container with exit 0 and matched the compiler source hash; `nixos/nix` arm64 container ran the flake shell successfully.
 - **Desktop / WSL2:** probed; Docker Desktop Linux engine not running and WSL has no Docker/Nix integration yet, so not yet verified there.
 
 ## Reproduce
 
 ```sh
-/opt/cleartext-core/.venv/bin/python bench/measure.py --tool tools/pkb_date_audit.ct --mode cli
-/opt/cleartext-core/.venv/bin/python -m unittest discover -s tests -v
+/opt/scheda-core/.venv/bin/python bench/measure.py --tool tools/pkb_date_audit.ct --mode cli
+/opt/scheda-core/.venv/bin/python -m unittest discover -s tests -v
 ```
 
 Environments: `flake.nix` + `flake.lock`, `environments/Dockerfile`, `environments/Dockerfile.local`

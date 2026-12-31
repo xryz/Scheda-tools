@@ -4,11 +4,11 @@ using stdlib.
 using reverse.
 use helpers.common.
 
-# ClearText harness dashboard — renders the latest full-project compile snapshot
+# Scheda harness dashboard — renders the latest full-project compile snapshot
 # as a small static HTML page. Uses only stdlib; runs as a daily/scheduled job.
 
-Set snapshot_dir to environment fallback using "CLEARTEXT_SNAPSHOT_DIR" and "/root/work/cleartext-snapshots".
-Set snapshot_path to environment fallback using "CLEARTEXT_SNAPSHOT" and "".
+Set snapshot_dir to environment fallback using "SCHEDA_SNAPSHOT_DIR" and "/root/work/scheda-snapshots".
+Set snapshot_path to environment fallback using "SCHEDA_SNAPSHOT" and "".
 If snapshot_path is equal to "":
   Set candidates to walk filesystem paths using snapshot_dir.
   Repeat for each file in candidates:
@@ -31,7 +31,7 @@ Otherwise:
   Set findings_count to text of using snapshot["findings"].
   Set parse_count to text of using snapshot["parse_errors"].
   Set seconds_text to text of using snapshot["seconds"].
-  Set html to "<!doctype html><html><head><meta charset=\"utf-8\"><title>ClearText harness</title><style>body{font-family:system-ui;margin:2rem;max-width:56rem}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{border:1px solid #d9d9d9;padding:.5rem;text-align:left}th{background:#f4f4f4}</style></head><body><h1>ClearText harness snapshot</h1><p>Source: " plus snapshot_path plus "</p><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>".
+  Set html to "<!doctype html><html><head><meta charset=\"utf-8\"><title>Scheda harness</title><style>body{font-family:system-ui;margin:2rem;max-width:56rem}table{border-collapse:collapse;width:100%;margin-top:1rem}th,td{border:1px solid #d9d9d9;padding:.5rem;text-align:left}th{background:#f4f4f4}</style></head><body><h1>Scheda harness snapshot</h1><p>Source: " plus snapshot_path plus "</p><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>".
   Set html to html plus "<tr><td>files</td><td>" plus files_count plus "</td></tr>".
   Set html to html plus "<tr><td>clean</td><td>" plus clean_count plus "</td></tr>".
   Set html to html plus "<tr><td>compile_ok</td><td>" plus ok_count plus "</td></tr>".
@@ -41,7 +41,7 @@ Otherwise:
   Set html to html plus "<tr><td>parse_errors</td><td>" plus parse_count plus "</td></tr>".
   Set html to html plus "<tr><td>seconds</td><td>" plus seconds_text plus "</td></tr>".
   Set html to html plus "</tbody></table></body></html>".
-  Set out_dir to environment fallback using "CLEARTEXT_DASHBOARD_DIR" and "/opt/cleartext-tools/dashboard".
+  Set out_dir to environment fallback using "SCHEDA_DASHBOARD_DIR" and "/opt/scheda-tools/dashboard".
   Set made to make directory options using out_dir, {"parents": true, "exist_ok": true}.
   Set latest_path to out_dir plus "/latest.html".
   Set index_path to out_dir plus "/index.html".

@@ -5,9 +5,9 @@ using reverse.
 use helpers.common.
 
 # PKB date auditor — flags note filenames whose YYYY-MM-DD date is in the future.
-# Ported from ~/.hermes/bin/pkb_date_audit.py as the first internal ClearText tool.
+# Ported from ~/.hermes/bin/pkb_date_audit.py as the first internal Scheda tool.
 
-Set pkb_root to environment fallback using "CLEARTEXT_PKB_ROOT" and "/opt/pkb".
+Set pkb_root to environment fallback using "SCHEDA_PKB_ROOT" and "/opt/pkb".
 Set roots to ["00-meta", "10-inbox", "20-daily", "30-projects", "40-projects", "50-ideas"].
 Set today to detroit today.
 Set problems to [].

@@ -4,10 +4,10 @@ using stdlib.
 using reverse.
 use helpers.common.
 
-# ClearText tools status — summarizes the newest usage record per internal tool
+# Scheda tools status — summarizes the newest usage record per internal tool
 # from bench/results/usage.jsonl; exits 1 when any tool is missing or last failed.
 
-Set log_path to environment fallback using "CLEARTEXT_USAGE_LOG" and "/opt/cleartext-tools/bench/results/usage.jsonl".
+Set log_path to environment fallback using "SCHEDA_USAGE_LOG" and "/opt/scheda-tools/bench/results/usage.jsonl".
 Set tool_names to ["pkb_date_audit", "harness_dashboard", "daily_planner_renderer", "homelab_health_board"].
 Set latest to {}.
 If path exists using log_path:
@@ -20,7 +20,7 @@ If path exists using log_path:
       Set latest to map put using latest and record_tool and record.
 
 Set problems to [].
-Set report_lines to ["# ClearText tools status"].
+Set report_lines to ["# Scheda tools status"].
 Repeat for each tool_name in tool_names:
   If map has using latest and tool_name:
     Set record to map value using latest and tool_name.

@@ -1,12 +1,12 @@
 FROM python:3.12.11-slim-bookworm
 
 # Local-context variant for CI/peers who already have both checkouts.
-# The build context must contain cleartext-core/ and cleartext-tools/;
+# The build context must contain scheda-core/ and scheda-tools/;
 # use environments/build-local.sh to assemble it.
 
-COPY cleartext-core /opt/cleartext-core
-RUN python -m pip install --no-cache-dir -e /opt/cleartext-core
+COPY scheda-core /opt/scheda-core
+RUN python -m pip install --no-cache-dir -e /opt/scheda-core
 
 WORKDIR /work
-COPY cleartext-tools /work
+COPY scheda-tools /work
 CMD ["python", "bench/measure.py", "--tool", "tools/pkb_date_audit.ct", "--mode", "cli"]

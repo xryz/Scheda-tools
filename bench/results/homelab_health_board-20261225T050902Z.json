@@ -1,5 +1,5 @@
 {
-  "schema": "cleartext-bench-result-v1",
+  "schema": "scheda-bench-result-v1",
   "measured_at": "2026-12-25T05:09:02+00:00",
   "tool": "tools/homelab_health_board.ct",
   "source_bytes": 2756,
@@ -7,26 +7,26 @@
   "source_sha256": "6d33bfcb441b8f33cfe992de2673a07144eb1777b979dca8f85177c88b00dbc9",
   "environment": {
     "expected": {
-      "schema": "cleartext-bench-env-v1",
+      "schema": "scheda-bench-env-v1",
       "created_at": "2026-12-25T04:46:43+00:00",
       "software": {
         "python": "3.12.11",
-        "cleartext_core_version": "0.7.0b1",
-        "cleartext_core_commit": "69c1d3fd864110b0174e90624535ccf09e56b1e6",
-        "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
+        "scheda_core_version": "0.7.0b1",
+        "scheda_core_commit": "69c1d3fd864110b0174e90624535ccf09e56b1e6",
+        "scheda_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
         "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)"
       },
       "toolchain_commands": {
-        "compile": "/opt/cleartext-core/.venv/bin/cleartext compile <file.ct> --stdout",
+        "compile": "/opt/scheda-core/.venv/bin/scheda compile <file.ct> --stdout",
         "run": "python3 <generated.py>"
       },
       "notes": "System hardware/OS are recorded per result and are not part of the portable software lock. The container definition is in environments/Dockerfile."
     },
     "actual_software": {
       "python": "3.12.11",
-      "cleartext_core_version": "0.7.0b1",
-      "cleartext_core_commit": "69c1d3fd864110b0174e90624535ccf09e56b1e6",
-      "cleartext_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8"
+      "scheda_core_version": "0.7.0b1",
+      "scheda_core_commit": "69c1d3fd864110b0174e90624535ccf09e56b1e6",
+      "scheda_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8"
     },
     "environment_match": true,
     "mismatches": []

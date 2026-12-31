@@ -13,7 +13,7 @@ GENERATED = ROOT / "bench" / "generated" / "pkb_date_audit.py"
 
 
 def run_audit(root: Path) -> subprocess.CompletedProcess[str]:
-    env = dict(os.environ, CLEARTEXT_PKB_ROOT=str(root))
+    env = dict(os.environ, SCHEDA_PKB_ROOT=str(root))
     return subprocess.run(
         [sys.executable, str(GENERATED)],
         env=env,

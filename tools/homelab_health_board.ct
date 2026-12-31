@@ -6,10 +6,10 @@ use helpers.common.
 
 # Homelab health board — lightweight host summary for a cron/scheduled status page:
 # root disk free/used, load average, available memory and uptime. Exits 1 when root
-# free space falls under CLEARTEXT_HEALTH_MIN_FREE_GB (default 5).
+# free space falls under SCHEDA_HEALTH_MIN_FREE_GB (default 5).
 
-Set proc_dir to environment fallback using "CLEARTEXT_HEALTH_PROC_DIR" and "/proc".
-Set min_free_text to environment fallback using "CLEARTEXT_HEALTH_MIN_FREE_GB" and "5".
+Set proc_dir to environment fallback using "SCHEDA_HEALTH_PROC_DIR" and "/proc".
+Set min_free_text to environment fallback using "SCHEDA_HEALTH_MIN_FREE_GB" and "5".
 Set min_free_gb to integer of text using min_free_text.
 
 Set usage to disk usage using "/".

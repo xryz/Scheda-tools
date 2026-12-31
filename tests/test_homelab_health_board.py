@@ -15,8 +15,8 @@ GENERATED = ROOT / "bench" / "generated" / "homelab_health_board.py"
 def run_board(proc_dir: Path, threshold: str) -> subprocess.CompletedProcess[str]:
     env = dict(
         os.environ,
-        CLEARTEXT_HEALTH_PROC_DIR=str(proc_dir),
-        CLEARTEXT_HEALTH_MIN_FREE_GB=threshold,
+        SCHEDA_HEALTH_PROC_DIR=str(proc_dir),
+        SCHEDA_HEALTH_MIN_FREE_GB=threshold,
     )
     return subprocess.run(
         [sys.executable, str(GENERATED)],
