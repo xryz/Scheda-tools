@@ -54,3 +54,7 @@ hardware/OS are recorded per result but are not part of the software lock.
 pinned environment (pass `--allow-env-drift` only to inspect a drifted system).
 Results land in `bench/results/` as one JSON file per run plus `results.jsonl`.
 The runnable write-up for the first tool is `PAPER.md`.
+
+## License
+
+Apache-2.0. See `LICENSE` and `NOTICE`.
