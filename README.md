@@ -1,5 +1,9 @@
 # Scheda internal tools
 
+## Support Scheda
+
+If Scheda is useful to you, you can leave a tip on Ko-fi: <https://ko-fi.com/kris690383>.
+
 Internal software written in Scheda, built and measured by the cabinet as the
 pre-public-release proof that the language is used daily.
 
