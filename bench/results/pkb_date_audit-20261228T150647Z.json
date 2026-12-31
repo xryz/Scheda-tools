@@ -14,7 +14,7 @@
         "scheda_core_version": "0.7.0b1",
         "scheda_core_commit": "e456bda",
         "scheda_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
-        "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)",
+        "runtime_dependencies": "none (Scheda core stdlib-only; generated Python uses stdlib for this tool)",
         "scheda_core_compiler_sha256": "52eb830f0d17b3545f3330c3f77b1dc6e1f913d62b7dfb104023654be538ed55",
         "python_exact_last_measured": "3.12.11",
         "python_note": "3.12.x series; exact patch is recorded per result. Flake (nixpkgs 25.05) currently supplies 3.12.12; uv venv and Dockerfile use 3.12.11."

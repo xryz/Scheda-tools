@@ -14,7 +14,7 @@
         "scheda_core_version": "0.7.0b1",
         "scheda_core_commit": "69c1d3fd864110b0174e90624535ccf09e56b1e6",
         "scheda_core_uv_lock_sha256": "938b829d566808fbb45623050fdcb739de072df3dd044a4ac51acf5175e5bad8",
-        "runtime_dependencies": "none (Cleartext core stdlib-only; generated Python uses stdlib for this tool)"
+        "runtime_dependencies": "none (Scheda core stdlib-only; generated Python uses stdlib for this tool)"
       },
       "toolchain_commands": {
         "compile": "/opt/scheda-core/.venv/bin/scheda compile <file.ct> --stdout",
